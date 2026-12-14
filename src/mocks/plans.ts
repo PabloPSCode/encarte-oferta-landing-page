@@ -2,7 +2,7 @@ import type { ListPlansResponse } from "@/dtos/plans";
 
 /**
  * Planos no formato devolvido por GET /plans (tabela `plans`), com os valores
- * da tabela de precificação de 2026-10-06 (mesmos de `src/data/plans.ts` na
+ * da tabela de precificação de 2026-12-14 (mesmos de `src/data/plans.ts` na
  * API). O anual é o ano inteiro à vista, com 10% de desconto.
  * Usado enquanto NEXT_PUBLIC_API_URL não estiver configurada ou se a API não
  * responder.
@@ -31,11 +31,11 @@ export const plansMock: ListPlansResponse = {
     {
       id: "21d7da52-691a-46ec-bab9-93fde8f1412f",
       name: "start",
-      monthValueInCents: 15990,
-      yearValueInCents: 172692,
-      maxFlyerGenerations: 20,
+      monthValueInCents: 19990,
+      yearValueInCents: 215892,
+      maxFlyerGenerations: 10,
       maxAiThemeGenerations: 10,
-      maxAiVideoGenerations: 10,
+      maxAiVideoGenerations: 5,
       maxConnections: 4,
       maxCustomProducts: 100,
       videoRefundChargeInCents: 289,
@@ -50,11 +50,11 @@ export const plansMock: ListPlansResponse = {
     {
       id: "8a37abd3-2969-4213-9888-29710bfcaee9",
       name: "avançado",
-      monthValueInCents: 25990,
-      yearValueInCents: 280692,
-      maxFlyerGenerations: 50,
-      maxAiThemeGenerations: 20,
-      maxAiVideoGenerations: 20,
+      monthValueInCents: 34990,
+      yearValueInCents: 377892,
+      maxFlyerGenerations: 40,
+      maxAiThemeGenerations: 40,
+      maxAiVideoGenerations: 10,
       maxConnections: 10,
       maxCustomProducts: 300,
       videoRefundChargeInCents: 289,
@@ -69,11 +69,11 @@ export const plansMock: ListPlansResponse = {
     {
       id: "76d26f29-e18f-40bb-b1ae-01363b567026",
       name: "profissional",
-      monthValueInCents: 45990,
-      yearValueInCents: 496692,
-      maxFlyerGenerations: 150,
-      maxAiThemeGenerations: 40,
-      maxAiVideoGenerations: 40,
+      monthValueInCents: 59990,
+      yearValueInCents: 647892,
+      maxFlyerGenerations: 100,
+      maxAiThemeGenerations: 100,
+      maxAiVideoGenerations: 25,
       maxConnections: 20,
       maxCustomProducts: 1000,
       videoRefundChargeInCents: 289,
