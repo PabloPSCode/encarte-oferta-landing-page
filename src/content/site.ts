@@ -48,9 +48,9 @@ export const PRIVACY_UPDATED_AT = "6 de novembro de 2026";
 export const REFUND_POLICY = {
   days: 7,
   href: "/politica-de-cancelamento",
-  /** Usado quando a API não informa `videoRefundChargeInCents` (R$ 2,89). */
-  defaultVideoChargeInCents: 289,
-  updatedAt: "3 de outubro de 2026",
+  /** Usado quando a API não informa `videoRefundChargeInCents` (R$ 3,50). */
+  defaultVideoChargeInCents: 350,
+  updatedAt: "15 de dezembro de 2026",
 };
 
 export function whatsappLink(message: string) {
