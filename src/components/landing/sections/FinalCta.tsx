@@ -31,7 +31,7 @@ export default function FinalCta() {
         </div>
 
         <CtaButton href={CTA_LINK} external arrow className="relative mt-10 px-9 py-5 text-[16px] text-white">
-          Quero criar meus encartes
+          Gere um encarte de demonstração grátis
         </CtaButton>
         <p className="relative mt-4 text-[12.5px] font-semibold">
           Atendimento pelo WhatsApp, de segunda a sexta, das 9h às 18h.

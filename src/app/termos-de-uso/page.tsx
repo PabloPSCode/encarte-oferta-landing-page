@@ -127,6 +127,55 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "atendimento-whatsapp",
+    title: "Contratação pelo WhatsApp",
+    content: (
+      <>
+        <p>
+          Além do uso da plataforma pelo próprio Cliente, oferecemos o {SITE.name} como serviço contratado pelo WhatsApp:
+          o atendimento, a demonstração, o cadastro e a configuração da loja acontecem na conversa, e nós produzimos e
+          publicamos os encartes a partir das ofertas que o Cliente envia.
+        </p>
+        <ul>
+          <li>
+            <strong>Contrato.</strong> Essa contratação é regida por um <strong>contrato de prestação de serviços</strong>{" "}
+            enviado pelo WhatsApp e assinado eletronicamente pelo representante legal do Cliente na plataforma SignWell. O
+            contrato prevalece sobre estes Termos no que dispuser de forma diferente; no restante, estes Termos se aplicam.
+            As partes reconhecem a validade da assinatura eletrônica, nos termos do art. 10, § 2º, da Medida Provisória nº
+            2.200-2/2001.
+          </li>
+          <li>
+            <strong>Quem pode contratar.</strong> Empresas com CNPJ ativo na Receita Federal. Por ora, a contratação pelo
+            WhatsApp <strong>não está disponível</strong> para farmácias e drogarias (atividade principal 4771-7/01,
+            4771-7/02 ou 4771-7/03) nem para empresas estabelecidas no estado de Goiás. A verificação usa os dados do CNPJ
+            na Receita Federal, e não o que é informado na conversa.
+          </li>
+          <li>
+            <strong>Demonstração grátis.</strong> O encarte de demonstração é gratuito, limitado a um por CNPJ e por número
+            de WhatsApp, e serve só para mostrar o resultado: produtos e preços são ilustrativos. A logo enviada para a
+            demonstração é usada apenas nela e apagada conforme a{" "}
+            <Link href="/politica-de-privacidade#retencao">Política de Privacidade</Link>.
+          </li>
+          <li>
+            <strong>Representante legal.</strong> Quem informa os dados e assina o contrato declara ter poderes para
+            representar o Cliente. Esses dados também criam o acesso de Administrador.
+          </li>
+          <li>
+            <strong>Pagamento.</strong> O link de pagamento é enviado na conversa depois da assinatura do contrato e
+            processado pelo Stripe. As regras de planos, créditos, cancelamento e reembolso destes Termos e da{" "}
+            <Link href={REFUND_POLICY.href}>Política de Cancelamento</Link> valem também para essa contratação, salvo o que o
+            contrato dispuser.
+          </li>
+          <li>
+            <strong>Assistente virtual.</strong> O atendimento pelo WhatsApp é conduzido por um assistente virtual com
+            inteligência artificial, acompanhado pela nossa equipe. Confira sempre o encarte antes de aprovar a publicação:
+            a responsabilidade pelas ofertas segue as regras da seção “Responsabilidade pelas ofertas publicadas”.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: "planos-creditos",
     title: "Planos, créditos e pagamento",
     content: (
@@ -427,12 +476,12 @@ export default function TermsOfUsePage() {
     <LegalPage
       eyebrow="Documento legal"
       title="Termos de Uso"
-      updatedAt="3 de outubro de 2026"
+      updatedAt="17 de dezembro de 2026"
       related={{ href: "/politica-de-privacidade", label: "Política de Privacidade" }}
       intro={
         <p>
-          Estes Termos explicam as regras para usar o {SITE.name}: como funciona o cadastro, os planos e os créditos, o que
-          é permitido publicar, as responsabilidades de cada parte e como cancelar.
+          Estes Termos explicam as regras para usar o {SITE.name}: como funciona o cadastro, a contratação pelo WhatsApp,
+          os planos e os créditos, o que é permitido publicar, as responsabilidades de cada parte e como cancelar.
         </p>
       }
       sections={sections}

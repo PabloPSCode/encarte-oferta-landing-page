@@ -131,7 +131,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Pare de depender de terceiros para colocar suas promoções no ar",
       body: "Fale com a nossa equipe, escolha o plano e publique o próximo encarte do seu supermercado hoje mesmo.",
     },
-    whatsappMessage: "Olá! Tenho um supermercado e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho um supermercado e quero um encarte de demonstração grátis.",
     myStore: "o meu supermercado",
   },
   {
@@ -203,7 +203,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Suas ofertas de carne no ar antes do próximo churrasco",
       body: "Fale com a nossa equipe, escolha o plano e publique o primeiro encarte do seu açougue antes do fim de semana.",
     },
-    whatsappMessage: "Olá! Tenho um açougue e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho um açougue e quero um encarte de demonstração grátis.",
     myStore: "o meu açougue",
   },
   {
@@ -296,7 +296,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Menos desperdício, mais giro e mais fregueses sabendo das ofertas",
       body: "Fale com a nossa equipe e publique o primeiro encarte da sua feira ou sacolão ainda hoje.",
     },
-    whatsappMessage: "Olá! Tenho um sacolão/hortifrúti e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho um sacolão/hortifrúti e quero um encarte de demonstração grátis.",
     myStore: "o meu sacolão",
   },
   {
@@ -368,7 +368,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Você não precisa de uma grande equipe para divulgar como uma grande loja",
       body: "Fale com a nossa equipe e publique o primeiro encarte do seu pet shop ainda hoje.",
     },
-    whatsappMessage: "Olá! Tenho um pet shop e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho um pet shop e quero um encarte de demonstração grátis.",
     myStore: "o meu pet shop",
   },
   {
@@ -440,7 +440,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Em vez de apenas responder preço, divulgue oportunidades de compra",
       body: "Fale com a nossa equipe e coloque a primeira campanha da sua loja no ar ainda hoje.",
     },
-    whatsappMessage: "Olá! Tenho uma loja de materiais de construção e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho uma loja de materiais de construção e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de materiais de construção",
   },
   {
@@ -512,7 +512,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Menos tempo repetindo informação, mais conversa com quem quer comprar",
       body: "Fale com a nossa equipe e publique o primeiro encarte da sua loja de pneus ainda esta semana.",
     },
-    whatsappMessage: "Olá! Tenho uma loja de pneus e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho uma loja de pneus e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de pneus",
   },
   {
@@ -584,7 +584,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Coloque seus EPIs na frente de quem compra antes do pedido de cotação",
       body: "Fale com a nossa equipe e monte o primeiro encarte de ofertas da sua loja ainda hoje.",
     },
-    whatsappMessage: "Olá! Tenho uma loja de EPIs e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho uma loja de EPIs e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de EPIs",
   },
   {
@@ -656,7 +656,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       title: "Faça suas promoções chegarem a quem quer melhorar o treino e os resultados",
       body: "Fale com a nossa equipe e publique o primeiro encarte da sua loja de suplementos hoje.",
     },
-    whatsappMessage: "Olá! Tenho uma loja de suplementos e quero conhecer o Encarte Oferta.",
+    whatsappMessage: "Olá! Tenho uma loja de suplementos e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de suplementos",
   },
 ];

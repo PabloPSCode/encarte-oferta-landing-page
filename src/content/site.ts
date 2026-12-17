@@ -37,7 +37,7 @@ export const SUPPORT = {
 
 export const LEGAL_UPDATED_AT = "23 de setembro de 2026";
 
-export const PRIVACY_UPDATED_AT = "6 de novembro de 2026";
+export const PRIVACY_UPDATED_AT = "17 de dezembro de 2026";
 
 /**
  * Política de cancelamento (encarte-oferta-api: src/domain/companies/
@@ -57,9 +57,27 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${SUPPORT.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * O CTA principal: o atendimento começa no WhatsApp, com um encarte de
+ * demonstração grátis, e o cadastro segue lá mesmo. /cadastro continua para
+ * quem prefere fazer sozinho.
+ */
 export const CTA_LINK = whatsappLink(
-  "Olá! Quero conhecer o Encarte Oferta e contratar um plano para a minha loja."
+  "Olá! Quero gerar um encarte de demonstração grátis para a minha loja."
 );
+
+/**
+ * Links de volta para a conversa com o atendente, nas páginas de pagamento e
+ * de contrato. Sem `data-meta-lead`: quem já está no atendimento não é um lead
+ * novo, e a mensagem não ganha o código da campanha.
+ */
+export const WHATSAPP_RETURN_LINKS = {
+  paid: whatsappLink("Pronto, fiz o pagamento!"),
+  signed: whatsappLink("Pronto, assinei o contrato!"),
+  declined: whatsappLink("Recusei o contrato e quero conversar sobre ele."),
+  newSigningLink: whatsappLink("O link do contrato não abriu. Pode me mandar outro?"),
+  help: whatsappLink("Olá! Preciso de ajuda com o meu cadastro pelo WhatsApp."),
+};
 
 export const PLANS_LINK = whatsappLink(
   "Olá! Quero saber os valores dos planos do Encarte Oferta (Start, Avançado e Profissional)."

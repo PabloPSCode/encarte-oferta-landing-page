@@ -48,6 +48,10 @@ const sections: LegalSection[] = [
             <strong>Representantes das empresas clientes</strong>, cujos dados de contato constam no cadastro da empresa;
           </li>
           <li>
+            <strong>Pessoas atendidas pelo WhatsApp</strong>: quem pede um encarte de demonstração, o representante legal
+            que contrata o serviço e os usuários atendidos depois da contratação;
+          </li>
+          <li>
             <strong>Visitantes</strong> deste site e pessoas que entram em contato conosco pelo WhatsApp ou por e-mail.
           </li>
         </ul>
@@ -113,6 +117,24 @@ const sections: LegalSection[] = [
         <h3>3.6. Atendimento</h3>
         <p>As mensagens e informações que você nos envia pelo WhatsApp ou por e-mail.</p>
 
+        <h3>3.7. Demonstração e contratação pelo WhatsApp</h3>
+        <ul>
+          <li>
+            As mensagens trocadas com o nosso atendimento, inclusive textos, áudios, fotos e listas de ofertas, e as
+            respostas dos formulários abertos dentro do WhatsApp (WhatsApp Flows);
+          </li>
+          <li>
+            Dados da empresa (CNPJ, nome fantasia, endereço e atividade econômica, consultados na Receita Federal) e do
+            representante legal: nome, CPF, e-mail, WhatsApp e cargo;
+          </li>
+          <li>A logo da loja enviada para o encarte de demonstração;</li>
+          <li>
+            O contrato e os registros da assinatura eletrônica gerados pela SignWell, como data, hora, endereço IP e o
+            e-mail de quem assinou;
+          </li>
+          <li>O consentimento com esta Política e a escolha de receber mensagens pelo WhatsApp.</li>
+        </ul>
+
         <div className="callout">
           <p>
             <strong>Não coletamos dados de cartão de crédito</strong> dentro da plataforma. Também não usamos este site para
@@ -149,6 +171,28 @@ const sections: LegalSection[] = [
           <tr>
             <td>Validar o CNPJ e identificar os usuários pelo CPF, prevenindo cadastros indevidos e fraudes</td>
             <td>Legítimo interesse (art. 7º, IX) e execução de contrato (art. 7º, V)</td>
+          </tr>
+          <tr>
+            <td>
+              Atender pelo WhatsApp, gerar o encarte de demonstração e preparar a contratação (verificar o CNPJ, a
+              elegibilidade e os dados do representante legal)
+            </td>
+            <td>Procedimentos preliminares a contrato, a seu pedido (art. 7º, V)</td>
+          </tr>
+          <tr>
+            <td>Emitir o contrato, colher a assinatura eletrônica e guardar o contrato assinado</td>
+            <td>
+              Execução de contrato (art. 7º, V), cumprimento de obrigação legal (art. 7º, II) e exercício regular de
+              direitos (art. 7º, VI)
+            </td>
+          </tr>
+          <tr>
+            <td>Ler as listas de ofertas e responder às mensagens com um assistente virtual de inteligência artificial</td>
+            <td>Execução de contrato e procedimentos preliminares (art. 7º, V)</td>
+          </tr>
+          <tr>
+            <td>Enviar mensagens de serviço pelo WhatsApp, como encartes prontos, avisos de pagamento e de publicação</td>
+            <td>Execução de contrato (art. 7º, V), com o seu aceite para receber mensagens</td>
           </tr>
           <tr>
             <td>Controlar os créditos mensais do plano</td>
@@ -203,8 +247,11 @@ const sections: LegalSection[] = [
             </tr>
             <tr>
               <td>OpenAI</td>
-              <td>Geração de temas com IA</td>
-              <td>Título do tema, cores, categoria e ramo de atividade. Nenhum dado pessoal é enviado.</td>
+              <td>Geração de temas com IA, leitura das listas de ofertas e o assistente virtual do WhatsApp</td>
+              <td>
+                Nos temas, título, cores, categoria e ramo de atividade, sem dados pessoais. No atendimento pelo WhatsApp,
+                o conteúdo das mensagens, das fotos e das listas de ofertas, com o nome e o WhatsApp de quem escreve
+              </td>
             </tr>
             <tr>
               <td>ElevenLabs</td>
@@ -228,6 +275,32 @@ const sections: LegalSection[] = [
                 Endereço das páginas visitadas, endereço IP, dados do navegador, identificadores dos cookies e os eventos de
                 conversão, com o plano e o valor da compra
               </td>
+            </tr>
+            <tr>
+              <td>Meta Platforms (WhatsApp Business Platform)</td>
+              <td>Troca de mensagens com o nosso atendimento e os formulários do WhatsApp (WhatsApp Flows)</td>
+              <td>As mensagens, as mídias e as respostas dos formulários, com o número de WhatsApp de quem escreve</td>
+            </tr>
+            <tr>
+              <td>SignWell</td>
+              <td>Assinatura eletrônica do contrato de prestação de serviços</td>
+              <td>
+                O contrato, com os dados da empresa e do representante legal (nome, CPF, e-mail e cargo), e os registros da
+                assinatura
+              </td>
+            </tr>
+            <tr>
+              <td>Stripe</td>
+              <td>Processamento dos pagamentos das assinaturas</td>
+              <td>
+                O e-mail e os dados da empresa para a cobrança. Os dados do cartão são informados diretamente ao Stripe e
+                não passam por nós
+              </td>
+            </tr>
+            <tr>
+              <td>n8n</td>
+              <td>Automação do atendimento pelo WhatsApp, em servidor contratado por nós</td>
+              <td>As mensagens do atendimento e os dados necessários para executar cada etapa do cadastro e dos encartes</td>
             </tr>
             <tr>
               <td>ReceitaWS e BrasilAPI</td>
@@ -255,7 +328,7 @@ const sections: LegalSection[] = [
     title: "Transferência internacional",
     content: (
       <p>
-        Alguns fornecedores listados acima, como OpenAI, ElevenLabs, Cloudflare, Resend e Meta, podem processar dados em
+        Alguns fornecedores listados acima, como OpenAI, ElevenLabs, Cloudflare, Resend, Meta, SignWell e Stripe, podem processar dados em
         servidores fora do Brasil. Nesses casos, a transferência ocorre para a execução do contrato com você ou, no caso
         do Facebook Pixel, para as finalidades descritas na seção “Cookies e armazenamento local”, e com base nos
         mecanismos previstos no art. 33 da LGPD, como cláusulas contratuais e garantias de proteção oferecidas por esses
@@ -303,6 +376,20 @@ const sections: LegalSection[] = [
             legais de conservação.
           </li>
           <li>
+            <strong>Mensagens recebidas pelo WhatsApp</strong>: o registro técnico de cada mensagem recebida é apagado
+            em 30 dias. O histórico da conversa fica no WhatsApp e no nosso atendimento enquanto for necessário para
+            prestar o serviço.
+          </li>
+          <li>
+            <strong>Logo enviada para a demonstração</strong>: apagada quando passa para a configuração da loja
+            contratante, quando o atendimento é cancelado ou 30 dias depois da demonstração, se o contrato não for
+            assinado.
+          </li>
+          <li>
+            <strong>Contratos assinados</strong>: guardados durante a vigência do contrato e, depois, pelo prazo
+            prescricional aplicável, para o cumprimento de obrigações legais e a defesa de direitos.
+          </li>
+          <li>
             <strong>Registros de acesso</strong>: mantidos pelo prazo mínimo de 6 meses exigido pelo Marco Civil da Internet
             (Lei nº 12.965/2014, art. 15).
           </li>
@@ -340,6 +427,24 @@ const sections: LegalSection[] = [
           instruções da página <Link href="/meus-dados">Meus Dados</Link>.
         </p>
         <p>O uso dessas redes também está sujeito aos termos e à política de privacidade da Meta.</p>
+      </>
+    ),
+  },
+  {
+    id: "assistente-virtual",
+    title: "Atendimento com inteligência artificial",
+    content: (
+      <>
+        <p>
+          O atendimento pelo WhatsApp é conduzido por um assistente virtual de inteligência artificial, acompanhado pela
+          nossa equipe. Ele lê as mensagens e as listas de ofertas para montar os encartes e responder às dúvidas, mas
+          nada é publicado nas suas redes sem a sua aprovação.
+        </p>
+        <p>
+          A verificação de elegibilidade para a contratação pelo WhatsApp é automática e usa só os dados públicos do CNPJ
+          na Receita Federal (atividade econômica e estado). Você pode pedir a qualquer momento para falar com uma pessoa
+          da nossa equipe e pedir a revisão de qualquer decisão tomada de forma automatizada (art. 20 da LGPD).
+        </p>
       </>
     ),
   },
@@ -384,8 +489,9 @@ const sections: LegalSection[] = [
           plano e o valor) ou conclui o cadastro.
         </p>
         <p>
-          O que você digita nos formulários não é enviado à Meta. Nas páginas de retorno do pagamento, o script do Pixel não
-          é carregado: enviamos apenas o aviso de compra ou de cadastro concluído, sem o identificador do pagamento.
+          O que você digita nos formulários não é enviado à Meta. Nas páginas de retorno do pagamento e na página de
+          assinatura do contrato, o script do Pixel não é carregado: enviamos apenas o aviso de compra ou de cadastro
+          concluído, sem o identificador do pagamento nem o link do contrato.
         </p>
         <p>
           Para recusar, clique em <strong>Não permitir</strong> no aviso de cookies. A partir daí, o Pixel deixa de enviar

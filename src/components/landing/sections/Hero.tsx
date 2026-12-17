@@ -43,7 +43,7 @@ export default function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CtaButton href={CTA_LINK} external arrow>
-              Quero meus encartes
+              Gere um encarte de demonstração grátis
             </CtaButton>
             <CtaButton href="#como-funciona" variant="ghost">
               Ver como funciona

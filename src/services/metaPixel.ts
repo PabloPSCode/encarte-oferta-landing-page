@@ -27,8 +27,17 @@ export type ConversionParams = Record<string, string | number>;
 const PIXEL_SCRIPT_URL = "https://connect.facebook.net/en_US/fbevents.js";
 const PIXEL_COOKIES = ["_fbp", "_fbc"];
 
-/** O Stripe volta para cá com `?session_id=`, e o script do Pixel envia a URL inteira à Meta. */
-const PAYMENT_RETURN_PATHS = ["/pagamento-sucesso", "/pagamento-falha"];
+/**
+ * Páginas cuja URL traz um dado que não pode ir à Meta: o Stripe volta com
+ * `?session_id=`, e o link de assinatura traz o token do contrato (`?t=`). O
+ * script do Pixel envia a URL inteira, então nelas ele não carrega.
+ */
+const PAYMENT_RETURN_PATHS = [
+  "/pagamento-sucesso",
+  "/pagamento-falha",
+  "/pagamento-confirmado-whatsapp",
+  "/contrato/assinar",
+];
 
 const isPaymentReturnPage = () => PAYMENT_RETURN_PATHS.includes(window.location.pathname);
 

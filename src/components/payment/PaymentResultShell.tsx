@@ -1,7 +1,7 @@
 import Footer from "@/components/landing/Footer";
 import Header from "@/components/landing/Header";
 
-/** Moldura das páginas para onde o Stripe Checkout devolve o navegador. */
+/** Moldura das páginas de retorno: do Stripe Checkout e do contrato no SignWell. */
 export default function PaymentResultShell({
   eyebrow,
   title,

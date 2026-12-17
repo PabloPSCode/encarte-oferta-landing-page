@@ -38,7 +38,7 @@ export default function HowItWorks() {
           </ol>
 
           <CtaButton href={CTA_LINK} external arrow variant="brand" className="mt-9">
-            Montar meu primeiro encarte
+            Gerar meu encarte de demonstração
           </CtaButton>
         </div>
 

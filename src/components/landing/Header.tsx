@@ -64,7 +64,7 @@ export default function Header() {
             data-meta-lead
             className="whitespace-nowrap rounded-[11px] bg-accent px-5 py-2.5 text-[13px] font-extrabold text-white transition-colors hover:bg-black"
           >
-            Quero meus encartes
+            Encarte grátis
           </a>
         </div>
         <button
@@ -103,7 +103,7 @@ export default function Header() {
                 data-meta-lead
                 className="rounded-[11px] bg-accent py-3 text-center text-[13px] font-extrabold text-white"
               >
-                Quero meus encartes
+                Encarte grátis
               </a>
             </div>
           </nav>

@@ -107,7 +107,7 @@ function SegmentHero({ segment, cta }: { segment: SegmentPage; cta: string }) {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CtaButton href={cta} external arrow>
-              Quero meus encartes
+              Gere um encarte de demonstração grátis
             </CtaButton>
             {segment.how ? (
               <CtaButton href="#como-funciona" variant="ghost">
@@ -350,7 +350,7 @@ function Closing({ segment, cta }: { segment: SegmentPage; cta: string }) {
               {segment.closing.body}
             </p>
             <CtaButton href={cta} external arrow className="mt-8 px-9 py-5 text-[16px]">
-              Quero meus encartes
+              Gere um encarte de demonstração grátis
             </CtaButton>
             <p className="mt-4 text-[12.5px] font-semibold text-on-brand-soft">
               Atendimento pelo WhatsApp: {SUPPORT.whatsappHours.toLowerCase()}.

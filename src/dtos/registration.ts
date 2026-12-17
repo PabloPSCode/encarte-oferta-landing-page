@@ -103,4 +103,6 @@ export interface CheckoutConfirmationDTO {
   isPaid: boolean;
   /** Falso durante o cadastro (ainda falta o administrador); verdadeiro quando a empresa assinou pelo app. */
   hasAdmin: boolean;
+  /** O que foi comprado, para o Purchase do Pixel; nulo antes de pago ou em APIs anteriores. */
+  purchase?: { planName: string | null; valueInCents: number; currency: string } | null;
 }
