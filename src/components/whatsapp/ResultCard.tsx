@@ -1,4 +1,4 @@
-/** O cartão central das páginas de retorno ao WhatsApp (pagamento e contrato). */
+/** O cartão central das páginas de retorno ao WhatsApp (pagamento, contrato e redes sociais). */
 export default function ResultCard({
   icon,
   title,

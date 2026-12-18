@@ -67,8 +67,8 @@ export const CTA_LINK = whatsappLink(
 );
 
 /**
- * Links de volta para a conversa com o atendente, nas páginas de pagamento e
- * de contrato. Sem `data-meta-lead`: quem já está no atendimento não é um lead
+ * Links de volta para a conversa com o atendente, nas páginas de pagamento, de
+ * contrato e de conexão das redes sociais. Sem `data-meta-lead`: quem já está no atendimento não é um lead
  * novo, e a mensagem não ganha o código da campanha.
  */
 export const WHATSAPP_RETURN_LINKS = {
@@ -76,6 +76,9 @@ export const WHATSAPP_RETURN_LINKS = {
   signed: whatsappLink("Pronto, assinei o contrato!"),
   declined: whatsappLink("Recusei o contrato e quero conversar sobre ele."),
   newSigningLink: whatsappLink("O link do contrato não abriu. Pode me mandar outro?"),
+  connected: whatsappLink("Pronto, conectei as minhas redes sociais!"),
+  newConnectLink: whatsappLink("Não consegui conectar as minhas redes sociais. Pode me mandar outro link?"),
+  usedConnectLink: whatsappLink("Abri de novo o link para conectar as minhas redes sociais. Podemos continuar?"),
   help: whatsappLink("Olá! Preciso de ajuda com o meu cadastro pelo WhatsApp."),
 };
 
