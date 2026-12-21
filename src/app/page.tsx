@@ -3,6 +3,7 @@ import Footer from "@/components/landing/Footer";
 import Hero from "@/components/landing/sections/Hero";
 import Ticker from "@/components/landing/sections/Ticker";
 import Features from "@/components/landing/sections/Features";
+import Service from "@/components/landing/sections/Service";
 import HowItWorks from "@/components/landing/sections/HowItWorks";
 import VideoShowcase from "@/components/landing/sections/VideoShowcase";
 import Segments from "@/components/landing/sections/Segments";
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <Ticker />
+        <Service />
         <Features />
         <HowItWorks />
         <VideoShowcase />

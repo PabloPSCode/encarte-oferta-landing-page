@@ -37,15 +37,16 @@ export default function Hero() {
             não em dias.
           </h1>
           <p className="mt-6 max-w-[540px] text-[16.5px] font-medium leading-relaxed text-on-brand-soft text-pretty">
-            Escolha um tema, selecione os produtos do catálogo, defina os preços
-            e publique no Instagram e no Facebook, com vídeo narrado para Reels
-            e Stories. Sem designer e sem editor complicado.
+            Mande as ofertas da semana pelo WhatsApp: nós fazemos o encarte e o
+            vídeo narrado, você aprova e nós publicamos no Instagram e no
+            Facebook da loja. Prefere fazer sozinho? O editor monta o encarte
+            em minutos, sem designer.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CtaButton href={CTA_LINK} external arrow>
               Gere um encarte de demonstração grátis
             </CtaButton>
-            <CtaButton href="#como-funciona" variant="ghost">
+            <CtaButton href="#servico" variant="ghost">
               Ver como funciona
             </CtaButton>
           </div>

@@ -79,6 +79,8 @@ export const WHATSAPP_RETURN_LINKS = {
   connected: whatsappLink("Pronto, conectei as minhas redes sociais!"),
   newConnectLink: whatsappLink("Não consegui conectar as minhas redes sociais. Pode me mandar outro link?"),
   usedConnectLink: whatsappLink("Abri de novo o link para conectar as minhas redes sociais. Podemos continuar?"),
+  cardUpdated: whatsappLink("Pronto, atualizei o cartão da assinatura!"),
+  cardNotUpdated: whatsappLink("Não consegui atualizar o cartão da assinatura. Pode me ajudar?"),
   help: whatsappLink("Olá! Preciso de ajuda com o meu cadastro pelo WhatsApp."),
 };
 
@@ -102,11 +104,26 @@ export const SEGMENTS = [
   { label: "Lojas de suplementos", icon: "Barbell", slug: "lojas-de-suplementos" },
 ] as const;
 
-/** Perguntas selecionadas da central de ajuda (encarte-oferta-api/src/data/faqs.ts). */
+/**
+ * Perguntas da central de ajuda (encarte-oferta-api/src/data/faqs.ts) e as do
+ * serviço pelo WhatsApp, que o atendimento responde na conversa.
+ */
 export const FAQ = [
   {
     q: "O que é o Encarte Oferta?",
-    a: "É uma plataforma para criar encartes de ofertas (imagens para feed e stories), transformá-los em vídeos narrados e agendar a publicação no Instagram e no Facebook. Tudo fica ligado à sua empresa e ao plano contratado.",
+    a: "É um serviço de encartes de ofertas pelo WhatsApp: você manda as ofertas da semana, nós fazemos o encarte (imagem para feed e stories, e vídeo narrado) e, depois da sua aprovação, publicamos no Instagram e no Facebook da loja. Quem prefere fazer sozinho tem também o editor on-line. Tudo fica ligado à sua empresa e ao plano contratado.",
+  },
+  {
+    q: "Como funciona o serviço pelo WhatsApp?",
+    a: "Começa com um encarte de demonstração grátis. Se gostar, você assina o contrato on-line e paga a assinatura no cartão, tudo por links que chegam na conversa. Depois, toda semana, no dia que você escolher, pedimos as ofertas: você manda os produtos e os preços, confere a lista, aprova o encarte e confirma a publicação.",
+  },
+  {
+    q: "Vocês publicam nas minhas redes sem eu ver?",
+    a: "Não. Cada encarte só é publicado depois que você aprova a arte e confirma a publicação na conversa. Se preferir, recebe o encarte pronto e não publica.",
+  },
+  {
+    q: "Como conecto e desconecto o Instagram e o Facebook?",
+    a: "Para conectar, você faz o login oficial da Meta num link que mandamos na conversa e escolhe o Instagram e a Página do Facebook da loja (ou só o Instagram, se a loja não tiver Página). Usamos esse acesso apenas para publicar o que você aprovou. Para desconectar, use Configurações → Conexões no app ou remova o acesso nas configurações do próprio Instagram ou Facebook.",
   },
   {
     q: "O que preciso para começar?",

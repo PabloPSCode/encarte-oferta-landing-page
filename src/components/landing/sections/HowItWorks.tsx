@@ -4,7 +4,7 @@ import { CTA_LINK } from "@/content/site";
 
 /** Etapas do editor (encarte-oferta-web/src/data/flyer-editor.ts). */
 const STEPS = [
-  { title: "Temas", body: "Escolha um tema do para seu encarte." },
+  { title: "Temas", body: "Escolha um tema para o seu encarte." },
   { title: "Produtos", body: "Busque no catálogo ou nos seus produtos e defina os preços ofertados." },
   { title: "Personalização", body: "Ajuste cores, formato do preço, logo, rodapé e as informações de contato da loja." },
   { title: "Publicar", body: "Baixe em PNG, envie pelo WhatsApp, gere o vídeo ou agende no Instagram e no Facebook." },
@@ -15,12 +15,12 @@ export default function HowItWorks() {
     <section id="como-funciona" className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-7">
       <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.2fr]">
         <div className="min-w-0">
-          <Eyebrow>Como funciona</Eyebrow>
+          <Eyebrow>Prefere fazer você mesmo?</Eyebrow>
           <h2 className="mt-3 text-[32px] font-black leading-[1.1] tracking-[-0.03em] text-ink text-balance sm:text-[40px]">
-            Apenas quatro etapas do tema à publicação
+            No editor, quatro etapas do tema à publicação
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-            O editor guia você por um fluxo curto e previsível. A prévia acompanha cada alteração em tempo real.
+            Para quem gosta de montar o próprio encarte: o editor guia você por um fluxo curto e previsível, e a prévia acompanha cada alteração em tempo real.
           </p>
 
           <ol className="relative mt-8 space-y-6 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-0.5 before:bg-[repeating-linear-gradient(to_bottom,#FFC814_0_6px,transparent_6px_12px)]">
