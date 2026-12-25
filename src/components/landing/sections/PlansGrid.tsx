@@ -1,7 +1,7 @@
 "use client";
 
 import type { PlanName, PlanResponseDTO } from "@/dtos/plans";
-import { REFUND_POLICY, formatBRL, whatsappLink } from "@/content/site";
+import { REFUND_POLICY, formatBRL, salesLink } from "@/content/site";
 import {
   annualDiscountPercentage,
   monthlyEquivalentInCents,
@@ -238,7 +238,7 @@ export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
           </p>
         </div>
         <a
-          href={whatsappLink(
+          href={salesLink(
             "Olá! Quero um plano personalizado do Encarte Oferta.",
           )}
           target="_blank"

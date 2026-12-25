@@ -35,6 +35,20 @@ export const SUPPORT = {
   emailHours: "Respondemos em até 1 dia útil, de segunda a sexta",
 };
 
+/** Vazio enquanto o número de vendas não estiver conectado ao WhatsApp: os botões de venda abrem o do atendimento. */
+const SALES_WHATSAPP = (process.env.NEXT_PUBLIC_SALES_WHATSAPP || "").replace(/\D/g, "");
+
+/**
+ * WhatsApp de vendas: atende quem chega pelo site ou pelos anúncios e leva para
+ * o do atendimento (SUPPORT), onde ficam a demonstração, o contrato, o
+ * pagamento e os clientes.
+ */
+export const SALES = {
+  whatsapp: SALES_WHATSAPP || SUPPORT.whatsapp,
+  whatsappLabel: SALES_WHATSAPP ? "(31) 99226-7961" : SUPPORT.whatsappLabel,
+  isSeparate: SALES_WHATSAPP !== "",
+};
+
 export const LEGAL_UPDATED_AT = "23 de setembro de 2026";
 
 export const PRIVACY_UPDATED_AT = "17 de dezembro de 2026";
@@ -53,8 +67,16 @@ export const REFUND_POLICY = {
   updatedAt: "15 de dezembro de 2026",
 };
 
+const linkTo = (number: string, message: string) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+/** Abre o WhatsApp do atendimento: clientes, e quem já está contratando. */
 export function whatsappLink(message: string) {
-  return `https://wa.me/${SUPPORT.whatsapp}?text=${encodeURIComponent(message)}`;
+  return linkTo(SUPPORT.whatsapp, message);
+}
+
+/** Abre o WhatsApp de vendas: quem ainda está conhecendo o Encarte Oferta. */
+export function salesLink(message: string) {
+  return linkTo(SALES.whatsapp, message);
 }
 
 /**
@@ -62,7 +84,7 @@ export function whatsappLink(message: string) {
  * demonstração grátis, e o cadastro segue lá mesmo. /cadastro continua para
  * quem prefere fazer sozinho.
  */
-export const CTA_LINK = whatsappLink(
+export const CTA_LINK = salesLink(
   "Olá! Quero gerar um encarte de demonstração grátis para a minha loja."
 );
 
@@ -84,7 +106,7 @@ export const WHATSAPP_RETURN_LINKS = {
   help: whatsappLink("Olá! Preciso de ajuda com o meu cadastro pelo WhatsApp."),
 };
 
-export const PLANS_LINK = whatsappLink(
+export const PLANS_LINK = salesLink(
   "Olá! Quero saber os valores dos planos do Encarte Oferta (Start, Avançado e Profissional)."
 );
 

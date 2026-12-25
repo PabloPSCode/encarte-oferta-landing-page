@@ -1,6 +1,6 @@
 import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 import Eyebrow from "../Eyebrow";
-import { FAQ, SUPPORT, whatsappLink } from "@/content/site";
+import { FAQ, SUPPORT, salesLink } from "@/content/site";
 
 export default function Faq() {
   return (
@@ -12,9 +12,9 @@ export default function Faq() {
             Perguntas que os lojistas fazem
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-            Não encontrou o que procurava? Fale com o suporte pelo{" "}
+            Não encontrou o que procurava? Fale com a gente pelo{" "}
             <a
-              href={whatsappLink("Olá! Tenho uma dúvida sobre o Encarte Oferta.")}
+              href={salesLink("Olá! Tenho uma dúvida sobre o Encarte Oferta.")}
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-accent underline-offset-2 hover:underline"

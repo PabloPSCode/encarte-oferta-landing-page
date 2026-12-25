@@ -1,7 +1,7 @@
 import CtaButton from "@/components/landing/CtaButton";
 import Logo from "@/components/landing/Logo";
 import VideoPlayer from "@/components/landing/VideoPlayer";
-import { whatsappLink } from "@/content/site";
+import { salesLink } from "@/content/site";
 import { DEFAULT_SEGMENT_VIDEO, type SegmentPage } from "@/content/segments";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
@@ -14,7 +14,7 @@ import { HALFTONE, SegmentHeadline } from "./SegmentLanding";
  */
 export default function SegmentVideo({ segment }: { segment: SegmentPage }) {
   const video = segment.video ?? DEFAULT_SEGMENT_VIDEO;
-  const whatsapp = whatsappLink(
+  const whatsapp = salesLink(
     `Olá, gostaria de saber como funciona o Encarte Oferta para ${segment.myStore}.`
   );
 

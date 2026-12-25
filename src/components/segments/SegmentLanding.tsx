@@ -5,7 +5,7 @@ import Eyebrow from "@/components/landing/Eyebrow";
 import Plans from "@/components/landing/sections/Plans";
 import Ticker from "@/components/landing/sections/Ticker";
 import Warranty from "@/components/landing/sections/Warranty";
-import { REFUND_POLICY, SUPPORT, whatsappLink } from "@/content/site";
+import { REFUND_POLICY, SUPPORT, salesLink } from "@/content/site";
 import { FLYER_SIZE, SEGMENT_PAGES, type SegmentPage } from "@/content/segments";
 import { ArrowRight, Check, Warning, X } from "@phosphor-icons/react/dist/ssr";
 import clsx from "clsx";
@@ -28,7 +28,7 @@ export const HALFTONE =
   "pointer-events-none absolute inset-0 [background-image:radial-gradient(#1A1400_1.2px,transparent_1.3px)] [background-size:18px_18px]";
 
 export default function SegmentLanding({ segment }: { segment: SegmentPage }) {
-  const cta = whatsappLink(segment.whatsappMessage);
+  const cta = salesLink(segment.whatsappMessage);
 
   return (
     <div className="overflow-x-clip font-sans">

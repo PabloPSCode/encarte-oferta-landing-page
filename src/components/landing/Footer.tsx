@@ -1,4 +1,4 @@
-import { SITE, SUPPORT, whatsappLink } from "@/content/site";
+import { SALES, SITE, SUPPORT, salesLink, whatsappLink } from "@/content/site";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import Logo from "./Logo";
@@ -37,8 +37,24 @@ export default function Footer() {
         <FooterColumn title="Legal" links={[...LEGAL_LINKS, { href: SITE.appUrl, label: "Acessar a plataforma" }]} />
 
         <div>
-          <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand">Suporte</h2>
+          <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand">
+            {SALES.isSeparate ? "Atendimento" : "Suporte"}
+          </h2>
           <ul className="mt-4 space-y-3.5 text-[13.5px]">
+            {SALES.isSeparate && (
+              <li>
+                <a
+                  href={salesLink("Olá! Quero conhecer o Encarte Oferta.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 font-bold text-white hover:text-brand"
+                >
+                  <WhatsappLogo size={20} weight="fill" className="text-[#25D366]" />
+                  {SALES.whatsappLabel}
+                </a>
+                <p className="mt-1 pl-[30px] text-[12px] text-white/80">Quero conhecer ou contratar</p>
+              </li>
+            )}
             <li>
               <a
                 href={whatsappLink("Olá! Preciso de ajuda com o Encarte Oferta.")}
@@ -49,7 +65,10 @@ export default function Footer() {
                 <WhatsappLogo size={20} weight="fill" className="text-[#25D366]" />
                 {SUPPORT.whatsappLabel}
               </a>
-              <p className="mt-1 pl-[30px] text-[12px] text-white/80">{SUPPORT.whatsappHours}</p>
+              <p className="mt-1 pl-[30px] text-[12px] text-white/80">
+                {SALES.isSeparate && "Já sou cliente. "}
+                {SUPPORT.whatsappHours}
+              </p>
             </li>
           </ul>
         </div>
