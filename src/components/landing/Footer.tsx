@@ -38,23 +38,21 @@ export default function Footer() {
 
         <div>
           <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand">
-            {SALES.isSeparate ? "Atendimento" : "Suporte"}
+            Atendimento
           </h2>
           <ul className="mt-4 space-y-3.5 text-[13.5px]">
-            {SALES.isSeparate && (
-              <li>
-                <a
-                  href={salesLink("Olá! Quero conhecer o Encarte Oferta.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 font-bold text-white hover:text-brand"
-                >
-                  <WhatsappLogo size={20} weight="fill" className="text-[#25D366]" />
-                  {SALES.whatsappLabel}
-                </a>
-                <p className="mt-1 pl-[30px] text-[12px] text-white/80">Quero conhecer ou contratar</p>
-              </li>
-            )}
+            <li>
+              <a
+                href={salesLink("Olá! Quero conhecer o Encarte Oferta.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 font-bold text-white hover:text-brand"
+              >
+                <WhatsappLogo size={20} weight="fill" className="text-[#25D366]" />
+                {SALES.whatsappLabel}
+              </a>
+              <p className="mt-1 pl-[30px] text-[12px] text-white/80">Quero conhecer ou contratar</p>
+            </li>
             <li>
               <a
                 href={whatsappLink("Olá! Preciso de ajuda com o Encarte Oferta.")}
@@ -65,10 +63,7 @@ export default function Footer() {
                 <WhatsappLogo size={20} weight="fill" className="text-[#25D366]" />
                 {SUPPORT.whatsappLabel}
               </a>
-              <p className="mt-1 pl-[30px] text-[12px] text-white/80">
-                {SALES.isSeparate && "Já sou cliente. "}
-                {SUPPORT.whatsappHours}
-              </p>
+              <p className="mt-1 pl-[30px] text-[12px] text-white/80">Já sou cliente. {SUPPORT.whatsappHours}</p>
             </li>
           </ul>
         </div>

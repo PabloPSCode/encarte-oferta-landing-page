@@ -35,18 +35,15 @@ export const SUPPORT = {
   emailHours: "Respondemos em até 1 dia útil, de segunda a sexta",
 };
 
-/** Vazio enquanto o número de vendas não estiver conectado ao WhatsApp: os botões de venda abrem o do atendimento. */
-const SALES_WHATSAPP = (process.env.NEXT_PUBLIC_SALES_WHATSAPP || "").replace(/\D/g, "");
-
 /**
  * WhatsApp de vendas: atende quem chega pelo site ou pelos anúncios e leva para
  * o do atendimento (SUPPORT), onde ficam a demonstração, o contrato, o
  * pagamento e os clientes.
  */
 export const SALES = {
-  whatsapp: SALES_WHATSAPP || SUPPORT.whatsapp,
-  whatsappLabel: SALES_WHATSAPP ? "(31) 99226-7961" : SUPPORT.whatsappLabel,
-  isSeparate: SALES_WHATSAPP !== "",
+  /** Sem o nono dígito, como a Meta registrou o número: assim a página do wa.me mostra o nome da empresa. */
+  whatsapp: "553192267961",
+  whatsappLabel: "(31) 99226-7961",
 };
 
 export const LEGAL_UPDATED_AT = "23 de setembro de 2026";
