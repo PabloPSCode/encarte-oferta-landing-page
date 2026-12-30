@@ -7,7 +7,7 @@ import { CTA_LINK } from "@/content/site";
 const STEPS = [
   {
     title: "Demonstração grátis",
-    body: "Mande o CNPJ da loja na conversa e receba um encarte de exemplo com a sua marca.",
+    body: "Mande o CNPJ da loja na conversa e receba, em alguns minutos, um encarte de exemplo com a sua marca.",
   },
   {
     title: "Contrato",
@@ -18,34 +18,34 @@ const STEPS = [
     body: "A assinatura é paga no cartão, num link seguro que chega na própria conversa.",
   },
   {
-    title: "Toda semana, você manda as ofertas",
-    body: "No dia que você escolher, a gente pede as ofertas da semana. Você responde com os produtos e os preços, e confere a lista antes de virar encarte.",
+    title: "Toda semana, uma mensagem com as ofertas",
+    body: "No dia que você escolher, a gente pede as ofertas da semana. Você responde com os produtos e os preços, em texto, foto ou PDF, e confere a lista antes de ela virar encarte.",
   },
   {
     title: "Você aprova e nós publicamos",
-    body: "Você vê o encarte pronto, pede ajustes se quiser e confirma a publicação. Só então ele vai para o Instagram e o Facebook da loja.",
+    body: "O encarte chega pronto na conversa. Você ajusta o que quiser, pede o vídeo narrado e confirma a publicação. Só então ele vai para o Instagram e o Facebook da loja.",
   },
 ];
 
 /** O que o acesso às redes permite, dito com todas as letras para quem conecta e para a revisão da Meta (L8). */
 const PUBLISHING = [
   "Você conecta o Instagram e a Página do Facebook da loja pelo login oficial da Meta, num link que mandamos na conversa. Sem Página no Facebook, dá para conectar só o Instagram.",
-  "Usamos esse acesso para publicar no feed e nos stories os encartes e vídeos que você aprovou, e para confirmar que cada publicação foi ao ar.",
+  "Usamos esse acesso para publicar no feed e nos stories os encartes e os vídeos que você aprovou, e para confirmar que cada publicação foi ao ar.",
   "Nada é publicado sem o seu ok, e você pode desconectar as contas quando quiser.",
 ];
 
 export default function Service() {
   return (
-    <section id="servico" className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-7">
+    <section id="como-funciona" className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-7">
       <div className="grid items-start gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="min-w-0">
-          <Eyebrow>Serviço pelo WhatsApp</Eyebrow>
+          <Eyebrow>Como funciona pelo WhatsApp</Eyebrow>
           <h2 className="mt-3 text-[32px] font-black leading-[1.1] tracking-[-0.03em] text-ink text-balance sm:text-[40px]">
-            Nós fazemos e publicamos seus encartes pelo WhatsApp
+            Você manda as ofertas. O Encarte Oferta cuida da divulgação
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-            Sem abrir nenhum programa: você conversa com o nosso atendimento, manda as ofertas e aprova. A arte, o vídeo e
-            a publicação ficam com a gente.
+            Tudo acontece no aplicativo que você já usa o dia inteiro. Você conversa, manda as ofertas e aprova. O encarte, o
+            vídeo e a publicação ficam com a gente.
           </p>
 
           <ol className="relative mt-8 space-y-6 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-0.5 before:bg-[repeating-linear-gradient(to_bottom,#FFC814_0_6px,transparent_6px_12px)]">
@@ -63,7 +63,7 @@ export default function Service() {
           </ol>
 
           <CtaButton href={CTA_LINK} external arrow variant="brand" className="mt-9">
-            Quero a demonstração grátis
+            Quero a minha demonstração grátis
           </CtaButton>
         </div>
 

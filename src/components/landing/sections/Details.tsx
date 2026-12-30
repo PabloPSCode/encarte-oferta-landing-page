@@ -1,14 +1,14 @@
 import { Check } from "@phosphor-icons/react/dist/ssr";
 
 const DETAILS = [
-  "Ajuste de design da arte com diversas opções de personalização.",
+  "Ajustes no design do encarte, com diversas opções de personalização.",
   "Possibilidade de exibir preços promocionais “de / por” e com parcelamento.",
   "De 1 a 12 produtos em cada encarte.",
   "Validade da oferta impressa na arte: por período, para um dia ou até uma data.",
   "Pix, Visa, Mastercard, VR e Sodexo exibidos no rodapé como formas de pagamento.",
   "Encartes salvos: edite, baixe de novo ou gere o vídeo quando quiser.",
-  "Equipe na mesma conta: um administrador cria os usuários da loja.",
-  "Funciona no computador, no tablet e no celular, sem instalar nada.",
+  "Equipe na mesma conta: outras pessoas da loja também podem mandar as ofertas.",
+  "Funciona no WhatsApp que você já tem. O painel abre no computador, no tablet e no celular, sem instalar nada.",
 ];
 
 export default function Details() {

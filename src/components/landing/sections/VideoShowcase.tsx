@@ -31,13 +31,13 @@ export default function VideoShowcase() {
   return (
     <section id="video" className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-7">
       <div className="mx-auto max-w-[760px] text-center">
-        <Eyebrow>Veja na prática</Eyebrow>
+        <Eyebrow>O painel na prática</Eyebrow>
         <h2 className="mt-3 text-[32px] font-black leading-[1.1] tracking-[-0.03em] text-ink text-balance sm:text-[40px]">
-          Do zero ao encarte publicado em menos de 5 minutos
+          Quer fazer você mesmo? Do zero ao encarte publicado em menos de 5 minutos
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-          Assista ao fluxo completo: escolha o tema, adicione os produtos, personalize com a cara da sua loja e publique
-          direto no Instagram e no Facebook.
+          Para os dias em que você prefere montar por conta própria: escolha o tema, adicione os produtos, personalize com
+          a cara da sua loja e publique direto no Instagram e no Facebook.
         </p>
       </div>
 

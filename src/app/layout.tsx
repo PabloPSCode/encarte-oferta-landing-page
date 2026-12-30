@@ -18,16 +18,15 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Encarte Oferta — Encartes de ofertas prontos em minutos",
-    template: "%s | Encarte Oferta",
+    default: `${SITE.name} — ${SITE.slogan}`,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "Crie encartes de ofertas em minutos: escolha um tema, selecione os produtos do catálogo, gere vídeo narrado e agende a publicação no Instagram e no Facebook.",
-  applicationName: "Encarte Oferta",
+  description: SITE.valueProposition,
+  applicationName: SITE.name,
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "Encarte Oferta",
+    siteName: SITE.name,
   },
 };
 

@@ -5,15 +5,15 @@ import Eyebrow from "@/components/landing/Eyebrow";
 import Plans from "@/components/landing/sections/Plans";
 import Ticker from "@/components/landing/sections/Ticker";
 import Warranty from "@/components/landing/sections/Warranty";
-import { REFUND_POLICY, SUPPORT, salesLink } from "@/content/site";
+import { REFUND_POLICY, SITE, SUPPORT, salesLink } from "@/content/site";
 import { FLYER_SIZE, SEGMENT_PAGES, type SegmentPage } from "@/content/segments";
-import { ArrowRight, Check, Warning, X } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check, Warning, WhatsappLogo, X } from "@phosphor-icons/react/dist/ssr";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-/** Selo de oferta em estrela, como os de encarte impresso. */
+/** Selo de oferta em estrela, como os de panfleto impresso. */
 const STARBURST = (() => {
   const tips = 14;
   const points = Array.from({ length: tips * 2 }, (_, i) => {
@@ -66,7 +66,7 @@ export function SegmentHeadline({ headline, className }: { headline: SegmentPage
 }
 
 function SegmentHero({ segment, cta }: { segment: SegmentPage; cta: string }) {
-  const trust = ["Sem depender de designer", "Sem instalar nada", `Garantia de ${REFUND_POLICY.days} dias`];
+  const trust = ["Pedido pelo WhatsApp", "Sem depender de designer", `Garantia de ${REFUND_POLICY.days} dias`];
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-brand via-brand to-brand-strong">
@@ -105,9 +105,10 @@ function SegmentHero({ segment, cta }: { segment: SegmentPage; cta: string }) {
           <p className="mt-6 max-w-[580px] text-[16.5px] font-medium leading-relaxed text-on-brand-soft text-pretty">
             {segment.lead}
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CtaButton href={cta} external arrow>
-              Gere um encarte de demonstração grátis
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <CtaButton href={cta} external>
+              <WhatsappLogo size={20} weight="fill" aria-hidden className="shrink-0" />
+              Pedir demonstração grátis
             </CtaButton>
             {segment.how ? (
               <CtaButton href="#como-funciona" variant="ghost">
@@ -171,7 +172,7 @@ function FlyerShowcase({ segment }: { segment: SegmentPage }) {
         </div>
       </div>
       <figcaption className="absolute -bottom-5 right-0 rotate-2 rounded-full bg-white px-4 py-2 text-[11.5px] font-extrabold text-on-brand shadow-[0_10px_24px_rgba(26,20,0,0.22)] sm:right-4">
-        Exemplo criado no Encarte Oferta
+        Exemplo criado no {SITE.name}
       </figcaption>
     </figure>
   );
@@ -214,8 +215,8 @@ function HowItWorks({ how, cta }: { how: NonNullable<SegmentPage["how"]>; cta: s
             {how.title}
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-            Um sistema simples de usar, no computador, no tablet ou no celular. A prévia do encarte acompanha cada
-            alteração em tempo real.
+            Você resolve tudo na conversa. E, se quiser montar o encarte por conta própria, o painel de apoio abre no
+            computador, no tablet ou no celular, com a prévia em tempo real.
           </p>
 
           <ol className="relative mt-8 space-y-6 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-0.5 before:bg-[repeating-linear-gradient(to_bottom,#FFC814_0_6px,transparent_6px_12px)]">
@@ -233,7 +234,7 @@ function HowItWorks({ how, cta }: { how: NonNullable<SegmentPage["how"]>; cta: s
           </ol>
 
           <CtaButton href={cta} external arrow variant="brand" className="mt-9">
-            Montar meu primeiro encarte
+            Pedir meu primeiro encarte
           </CtaButton>
         </div>
 
@@ -252,13 +253,13 @@ function HowItWorks({ how, cta }: { how: NonNullable<SegmentPage["how"]>; cta: s
             poster="/media/editor-demo-poster.webp"
             width={1100}
             height={602}
-            aria-label="Demonstração do editor: escolha do tema, seleção de produtos, personalização e publicação do encarte"
+            aria-label="Demonstração do painel: escolha do tema, seleção de produtos, personalização e publicação do encarte"
             className="block h-auto w-full"
           >
             <source src="/media/editor-demo.webm" type="video/webm" />
             <source src="/media/editor-demo.mp4" type="video/mp4" />
           </video>
-          <figcaption className="sr-only">Editor de encartes do Encarte Oferta em funcionamento</figcaption>
+          <figcaption className="sr-only">Painel de apoio do {SITE.name} em funcionamento</figcaption>
         </figure>
       </div>
     </section>
@@ -301,11 +302,11 @@ function Shift({ segment }: { segment: SegmentPage }) {
       />
       <div className="relative mx-auto max-w-[1200px] px-4 py-20 sm:px-7">
         <h2 className="mx-auto max-w-[720px] text-center text-[32px] font-black leading-[1.1] tracking-[-0.03em] text-white text-balance sm:text-[40px]">
-          Antes e depois do <span className="text-brand">Encarte Oferta</span>
+          Antes e depois do <span className="text-brand">{SITE.name}</span>
         </h2>
         <div className="mx-auto mt-12 grid max-w-[980px] items-center gap-6 md:grid-cols-2">
           <div className="rounded-[22px] border border-white/10 bg-black/15 p-7 sm:p-8">
-            <h3 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/60">Hoje, sem o Encarte Oferta</h3>
+            <h3 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-white/60">Hoje, sem o {SITE.name}</h3>
             <ul className="mt-5 space-y-4">
               {segment.shift.before.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-snug text-white/75">
@@ -318,7 +319,7 @@ function Shift({ segment }: { segment: SegmentPage }) {
             </ul>
           </div>
           <div className="rounded-[22px] bg-brand p-7 shadow-[0_22px_50px_rgba(0,0,0,0.3)] sm:p-8 md:-rotate-1">
-            <h3 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand-ink">Com o Encarte Oferta</h3>
+            <h3 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand-ink">Com o {SITE.name}</h3>
             <ul className="mt-5 space-y-4">
               {segment.shift.after.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] font-bold leading-snug text-on-brand">
@@ -350,7 +351,7 @@ function Closing({ segment, cta }: { segment: SegmentPage; cta: string }) {
               {segment.closing.body}
             </p>
             <CtaButton href={cta} external arrow className="mt-8 px-9 py-5 text-[16px]">
-              Gere um encarte de demonstração grátis
+              Peça seu encarte de demonstração grátis
             </CtaButton>
             <p className="mt-4 text-[12.5px] font-semibold text-on-brand-soft">
               Atendimento pelo WhatsApp: {SUPPORT.whatsappHours.toLowerCase()}.
@@ -376,7 +377,7 @@ function OtherSegments({ current }: { current: string }) {
   return (
     <section aria-labelledby="outros-segmentos" className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-7">
       <h2 id="outros-segmentos" className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
-        O Encarte Oferta também atende
+        O {SITE.name} também atende
       </h2>
       <ul className="mt-4 flex flex-wrap gap-2.5">
         {SEGMENT_PAGES.filter((s) => s.slug !== current).map((s) => (

@@ -22,14 +22,14 @@ import {
  * só promete o que a plataforma entrega hoje: os mesmos recursos descritos em
  * site.ts e nas seções da página inicial. Ao mudar um recurso, revise aqui.
  *
- * As artes ficam em public/estabilishments: encartes gerados na plataforma,
- * ampliados 4x com Real-ESRGAN e exportados em WebP com 1080px de largura.
+ * As imagens ficam em public/estabilishments: encartes gerados na plataforma,
+ * ampliadas 4x com Real-ESRGAN e exportadas em WebP com 1080px de largura.
  */
 
 /** Todas as artes de public/estabilishments saem do upscale nesse tamanho. */
 export const FLYER_SIZE = { width: 1080, height: 1331 } as const;
 
-/** Vídeo das páginas /videos/[segmento] cujo segmento ainda não tem `video` próprio: o comercial do Encarte Oferta. */
+/** Vídeo das páginas /videos/[segmento] cujo segmento ainda não tem `video` próprio: o comercial. */
 export const DEFAULT_SEGMENT_VIDEO = {
   url: "https://media.encarteoferta.com.br/encarte-oferta-comercial-final.mp4",
   poster: "/media/encarte-oferta-flow-poster.webp",
@@ -40,7 +40,7 @@ export interface SegmentPage {
   /** Nome no plural, usado nos cards da seção Segmentos e no "Veja também". */
   label: string;
   flyer: { src: string; alt: string };
-  /** Cor dominante do encarte, usada no brilho atrás da arte. */
+  /** Cor dominante do encarte, usada no brilho atrás do encarte. */
   glow: string;
   meta: { title: string; description: string };
   eyebrow: string;
@@ -67,17 +67,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Supermercados e mercearias",
     flyer: {
       src: "/estabilishments/supermercado-e-mercearia.webp",
-      alt: "Encarte de supermercado “Preço Baixo Todo Dia” com chocolates, biscoitos, azeite e café, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de supermercado “Preço Baixo Todo Dia” com chocolates, biscoitos, azeite e café, criado no Encarte Oferta",
     },
     glow: "#E5163F",
     meta: {
-      title: "Encartes de ofertas para supermercados e mercearias",
+      title: "Encartes de ofertas pelo WhatsApp para supermercados e mercearias",
       description:
-        "Crie encartes de ofertas profissionais em minutos, sem depender de designer, e publique as promoções do seu supermercado no Instagram, no Facebook e no WhatsApp.",
+        "Mande as ofertas do seu supermercado pelo WhatsApp e receba encartes e vídeos prontos para divulgar no Instagram, no Facebook e no WhatsApp, sem depender de designer.",
     },
     eyebrow: "Para supermercados, mercearias e mercadinhos",
     headline: ["A promoção começa amanhã. O encarte fica pronto", "hoje", "."],
-    lead: "O designer não respondeu, os preços mudaram e seus clientes ainda nem sabem das ofertas. Com o Encarte Oferta, o seu supermercado cria encartes profissionais em poucos minutos, com a cara da sua loja, prontos para as redes sociais e o WhatsApp.",
+    lead: "O designer não respondeu, os preços mudaram e seus clientes ainda nem sabem das ofertas. Com o Encarte Oferta, você manda a lista pelo WhatsApp e recebe em poucos minutos um encarte profissional, com a cara da sua loja, pronto para divulgar.",
     pains: [
       {
         title: "Refém do designer",
@@ -96,8 +96,8 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     benefits: [
       {
         icon: Package,
-        title: "+40 mil produtos com foto",
-        body: "Busque pelo nome ou pelo EAN e coloque o produto no encarte sem fotografar nada.",
+        title: "Mande a lista, a foto já existe",
+        body: "Escreva os produtos e os preços na conversa: o catálogo tem +40 mil produtos com foto, e você não fotografa nada.",
       },
       {
         icon: SquaresFour,
@@ -107,7 +107,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: UsersThree,
         title: "A equipe toda na mesma conta",
-        body: "O administrador cria os usuários, e o responsável por cada setor monta as próprias ofertas.",
+        body: "O administrador adiciona as pessoas, e o responsável por cada setor manda as próprias ofertas pelo WhatsApp.",
       },
       {
         icon: CalendarCheck,
@@ -122,14 +122,14 @@ export const SEGMENT_PAGES: SegmentPage[] = [
         "Cliente descobrindo a oferta só quando entra na loja",
       ],
       after: [
-        "Encarte pronto em minutos, feito pela sua equipe",
-        "Encarte salvo, editado e publicado de novo",
+        "Lista enviada pelo WhatsApp, encarte pronto em minutos",
+        "Preço mudou? Peça a troca na conversa e publique de novo",
         "Ofertas no celular do cliente antes da compra da semana",
       ],
     },
     closing: {
       title: "Pare de depender de terceiros para colocar suas promoções no ar",
-      body: "Fale com a nossa equipe, escolha o plano e publique o próximo encarte do seu supermercado hoje mesmo.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o próximo encarte do seu supermercado hoje mesmo.",
     },
     whatsappMessage: "Olá! Tenho um supermercado e quero um encarte de demonstração grátis.",
     myStore: "o meu supermercado",
@@ -139,17 +139,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Açougues",
     flyer: {
       src: "/estabilishments/acougue.webp",
-      alt: "Encarte de açougue “Corte de Preços” com cortes bovinos, linguiça e espetinhos, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de açougue “Corte de Preços” com cortes bovinos, linguiça e espetinhos, criado no Encarte Oferta",
     },
     glow: "#D21B1B",
     meta: {
-      title: "Encartes de ofertas para açougues",
+      title: "Encartes de ofertas pelo WhatsApp para açougues",
       description:
-        "Transforme cortes, carnes e combos de churrasco em encartes profissionais em minutos e publique no Instagram, no Facebook e no WhatsApp antes do concorrente.",
+        "Mande os cortes e os preços pelo WhatsApp e receba encartes e vídeos profissionais para publicar no Instagram, no Facebook e no WhatsApp antes do concorrente.",
     },
     eyebrow: "Para açougues e casas de carnes",
     headline: ["Divulgue seus cortes", "antes", "do concorrente"],
-    lead: "Você acabou de definir o preço da picanha, da costela e da linguiça para o fim de semana. Enquanto ainda pensa em como divulgar, o concorrente já postou as ofertas dele. Com o Encarte Oferta, o seu açougue transforma carnes, cortes e combos em encartes profissionais em poucos minutos.",
+    lead: "Você acabou de definir o preço da picanha, da costela e da linguiça para o fim de semana. Enquanto ainda pensa em como divulgar, o concorrente já postou as ofertas dele. Com o Encarte Oferta, basta mandar os cortes e os preços pelo WhatsApp: o encarte profissional do seu açougue chega na conversa em poucos minutos.",
     pains: [
       {
         title: "A oferta fica pronta, a divulgação não",
@@ -169,12 +169,12 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: Storefront,
         title: "Cortes da casa com cara de vitrine",
-        body: "Linguiça artesanal, espetinho temperado, kit churrasco: fotografe, envie e o produto entra no encarte sem fundo, combinando com o tema.",
+        body: "Linguiça artesanal, espetinho temperado, kit churrasco: fotografe, cadastre na conversa e o produto entra no encarte sem fundo, combinando com o tema.",
       },
       {
         icon: CalendarCheck,
         title: "Oferta do fim de semana agendada",
-        body: "Monte o encarte na quinta e programe a publicação para sexta de manhã no feed, nos stories ou nos reels.",
+        body: "Mande as ofertas na quinta e deixe a publicação programada para sexta de manhã no feed, nos stories ou nos reels.",
       },
       {
         icon: FilmSlate,
@@ -195,13 +195,13 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       ],
       after: [
         "Encarte profissional com o logo e as cores do açougue",
-        "Arte pronta em minutos, feita por você ou pela equipe",
+        "Uma mensagem com os cortes, e o encarte chega em minutos",
         "Publicação agendada para a hora em que o cliente decide",
       ],
     },
     closing: {
       title: "Suas ofertas de carne no ar antes do próximo churrasco",
-      body: "Fale com a nossa equipe, escolha o plano e publique o primeiro encarte do seu açougue antes do fim de semana.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o primeiro encarte do seu açougue antes do fim de semana.",
     },
     whatsappMessage: "Olá! Tenho um açougue e quero um encarte de demonstração grátis.",
     myStore: "o meu açougue",
@@ -211,17 +211,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Feiras e sacolões",
     flyer: {
       src: "/estabilishments/feira-e-sacolao.webp",
-      alt: "Encarte de hortifrúti “Frescor em Oferta” com cenoura, maçã, melancia, abacaxi e mamão, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de hortifrúti “Frescor em Oferta” com cenoura, maçã, melancia, abacaxi e mamão, criado no Encarte Oferta",
     },
     glow: "#3F9B2F",
     meta: {
-      title: "Encartes de ofertas para feiras, sacolões e hortifrútis",
+      title: "Encartes de ofertas pelo WhatsApp para feiras, sacolões e hortifrútis",
       description:
-        "Divulgue as ofertas do dia de frutas, verduras e legumes em minutos. Atualize os preços, publique nas redes e no WhatsApp e gire o estoque enquanto o produto está fresco.",
+        "Mande as ofertas do dia pelo WhatsApp e receba encartes de frutas, verduras e legumes prontos para divulgar. Atualize os preços e gire o estoque enquanto o produto está fresco.",
     },
     eyebrow: "Para feiras, sacolões e hortifrútis",
     headline: ["Divulgue a oferta do dia", "enquanto", "o produto está fresco"],
-    lead: "No hortifrúti, o preço muda rápido, e o produto que não vende hoje vira prejuízo amanhã. Com o Encarte Oferta, você cria e atualiza as promoções do dia em poucos minutos e coloca frutas, verduras e legumes na frente do cliente enquanto a oferta ainda faz sentido.",
+    lead: "No hortifrúti, o preço muda rápido, e o produto que não vende hoje vira prejuízo amanhã. Com o Encarte Oferta, você manda a lista do dia pelo WhatsApp, recebe o encarte em poucos minutos e coloca frutas, verduras e legumes na frente do cliente enquanto a oferta ainda faz sentido.",
     pains: [
       {
         title: "O estoque não espera a arte",
@@ -237,23 +237,23 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       },
     ],
     how: {
-      title: "A oferta do dia no ar em quatro etapas",
+      title: "A oferta do dia no ar sem sair do WhatsApp",
       steps: [
         {
-          title: "Escolha o tema",
-          body: "Temas de hortifrúti prontos para as ofertas do dia, da semana ou de datas comemorativas, ou gerados com IA.",
+          title: "Mande a lista do dia",
+          body: "Escreva os produtos e os preços na conversa, ou envie uma foto ou um PDF da lista.",
         },
         {
-          title: "Selecione frutas, verduras e legumes",
-          body: "Use o catálogo com foto ou cadastre os itens a granel com uma foto: o fundo é removido automaticamente.",
+          title: "Confira os itens",
+          body: "Mostramos o que foi encontrado no catálogo. Itens a granel podem ser cadastrados com uma foto: o fundo é removido automaticamente.",
         },
         {
-          title: "Atualize os preços",
-          body: "Defina os valores e a validade, inclusive a oferta válida só para um dia, e personalize com a sua marca.",
+          title: "Escolha o tema e a validade",
+          body: "Use um tema de hortifrúti pronto ou gerado com IA e defina as datas, inclusive a oferta válida só para um dia.",
         },
         {
-          title: "Publique e compartilhe",
-          body: "Agende no Instagram e no Facebook ou envie direto pelo WhatsApp para os seus fregueses.",
+          title: "Aprove e divulgue",
+          body: "O encarte chega na conversa. Publique ou agende no Instagram e no Facebook, ou encaminhe para os seus fregueses.",
         },
       ],
     },
@@ -262,7 +262,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: ArrowsClockwise,
         title: "Preço novo em minutos",
-        body: "Abra o encarte de ontem, troque os preços e os produtos que mudaram e publique de novo. Sem começar do zero.",
+        body: "Peça o encarte de ontem na conversa, troque os preços e os produtos que mudaram e publique de novo. Sem começar do zero.",
       },
       {
         icon: ClockCountdown,
@@ -272,7 +272,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: WhatsappLogo,
         title: "Direto no WhatsApp do freguês",
-        body: "Baixe em alta resolução ou envie pelo WhatsApp para quem compra com você toda semana.",
+        body: "O encarte já chega no seu WhatsApp: é só encaminhar para quem compra com você toda semana.",
       },
       {
         icon: SquaresFour,
@@ -288,13 +288,13 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       ],
       after: [
         "Encarte colorido que mostra o frescor dos produtos",
-        "Encarte salvo, atualizado e republicado em minutos",
+        "Preço novo pela conversa, encarte atualizado em minutos",
         "Oferta divulgada enquanto o produto ainda está fresco",
       ],
     },
     closing: {
       title: "Menos desperdício, mais giro e mais fregueses sabendo das ofertas",
-      body: "Fale com a nossa equipe e publique o primeiro encarte da sua feira ou sacolão ainda hoje.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o primeiro encarte da sua feira ou sacolão ainda hoje.",
     },
     whatsappMessage: "Olá! Tenho um sacolão/hortifrúti e quero um encarte de demonstração grátis.",
     myStore: "o meu sacolão",
@@ -304,17 +304,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Pet shops",
     flyer: {
       src: "/estabilishments/petshop.webp",
-      alt: "Encarte de pet shop “Latidos de Ofertas” com rações, petiscos e brinquedos, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de pet shop “Latidos de Ofertas” com rações, petiscos e brinquedos, criado no Encarte Oferta",
     },
     glow: "#F26B1D",
     meta: {
-      title: "Encartes de ofertas para pet shops",
+      title: "Encartes de ofertas pelo WhatsApp para pet shops",
       description:
-        "Apresente rações, petiscos e acessórios em encartes profissionais e vídeos para as redes, com a cara do seu pet shop e sem precisar de uma equipe de marketing.",
+        "Mande suas ofertas pelo WhatsApp e receba encartes e vídeos de rações, petiscos e acessórios com a cara do seu pet shop, sem precisar de uma equipe de marketing.",
     },
     eyebrow: "Para pet shops e casas de ração",
     headline: ["Divulgue como uma grande rede,", "sem", "a equipe de marketing de uma"],
-    lead: "Seu pet shop pode ter bons preços, variedade e um ótimo atendimento. Mas se a sua promoção aparece em uma foto improvisada enquanto a grande rede publica campanhas profissionais, quem chama mais atenção? Com o Encarte Oferta, seus produtos viram campanhas bonitas e com a cara da sua loja em poucos minutos.",
+    lead: "Seu pet shop pode ter bons preços, variedade e um ótimo atendimento. Mas se a sua promoção aparece em uma foto improvisada enquanto a grande rede publica campanhas profissionais, quem chama mais atenção? Com o Encarte Oferta, você manda as ofertas pelo WhatsApp e recebe campanhas bonitas, com a cara da sua loja, em poucos minutos.",
     pains: [
       {
         title: "A grande rede parece mais barata",
@@ -344,7 +344,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: WhatsappLogo,
         title: "Direto no WhatsApp do tutor",
-        body: "Envie o encarte para a sua lista de clientes e lembre que está na hora de repor a ração.",
+        body: "O encarte já chega no seu WhatsApp: encaminhe para os seus clientes e lembre que está na hora de repor a ração.",
       },
       {
         icon: Storefront,
@@ -361,12 +361,12 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       after: [
         "Campanha bonita com a identidade do pet shop",
         "Oferta no feed, nos stories e no WhatsApp",
-        "Encarte pronto em minutos, entre um atendimento e outro",
+        "Uma mensagem entre um atendimento e outro, e o encarte fica pronto",
       ],
     },
     closing: {
       title: "Você não precisa de uma grande equipe para divulgar como uma grande loja",
-      body: "Fale com a nossa equipe e publique o primeiro encarte do seu pet shop ainda hoje.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o primeiro encarte do seu pet shop ainda hoje.",
     },
     whatsappMessage: "Olá! Tenho um pet shop e quero um encarte de demonstração grátis.",
     myStore: "o meu pet shop",
@@ -376,17 +376,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Lojas de materiais de construção",
     flyer: {
       src: "/estabilishments/loja-de-materiais-de-construcao.webp",
-      alt: "Encarte de loja de materiais de construção “Semana da Obra” com cimento, areia, argamassa, escada e porcelanato, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de loja de materiais de construção “Semana da Obra” com cimento, areia, argamassa, escada e porcelanato, criado no Encarte Oferta",
     },
     glow: "#6B3FA0",
     meta: {
-      title: "Encartes de ofertas para lojas de materiais de construção",
+      title: "Encartes de ofertas pelo WhatsApp para lojas de materiais de construção",
       description:
-        "Divulgue cimento, tinta, piso, ferramentas e acabamentos em encartes profissionais e faça suas ofertas chegarem ao cliente antes que ele pesquise na loja do lado.",
+        "Mande os preços de cimento, tinta, piso e ferramentas pelo WhatsApp e receba encartes e vídeos prontos para chegar ao cliente antes que ele pesquise na loja do lado.",
     },
     eyebrow: "Para lojas de materiais de construção",
     headline: ["Pare de só responder preço.", "Comece", "a divulgar ofertas"],
-    lead: "Todo dia alguém pergunta quanto custa o cimento, a tinta, o piso ou uma ferramenta. E enquanto pesquisa, esse cliente também consulta outras lojas. Com o Encarte Oferta, seus principais produtos e preços viram encartes profissionais que chegam ao cliente antes mesmo da pergunta.",
+    lead: "Todo dia alguém pergunta quanto custa o cimento, a tinta, o piso ou uma ferramenta. E enquanto pesquisa, esse cliente também consulta outras lojas. Com o Encarte Oferta, você manda os principais produtos e preços pelo WhatsApp e recebe encartes profissionais, que chegam ao cliente antes mesmo da pergunta.",
     pains: [
       {
         title: "“Quanto está o saco de cimento?”",
@@ -406,7 +406,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: SquaresFour,
         title: "Uma campanha para cada linha",
-        body: "Básico, hidráulica, elétrica, pintura e acabamento: monte encartes de 1 a 12 produtos para cada linha da loja.",
+        body: "Básico, hidráulica, elétrica, pintura e acabamento: mande uma lista por linha e receba encartes de 1 a 12 produtos.",
       },
       {
         icon: CreditCard,
@@ -421,7 +421,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: FilmSlate,
         title: "Vídeo narrado para os Reels",
-        body: "Transforme o encarte em vídeo com preços animados e narração em português para alcançar quem está planejando a obra.",
+        body: "O encarte vira vídeo com preços animados e narração em português para alcançar quem está planejando a obra.",
       },
     ],
     shift: {
@@ -431,14 +431,14 @@ export const SEGMENT_PAGES: SegmentPage[] = [
         "Ofertas que só quem entra na loja descobre",
       ],
       after: [
-        "Preços principais divulgados antes da pergunta",
+        "Uma mensagem, e os preços principais no ar antes da pergunta",
         "Cliente chegando sabendo o que quer comprar",
         "Oportunidades de compra nas redes e no WhatsApp",
       ],
     },
     closing: {
       title: "Em vez de apenas responder preço, divulgue oportunidades de compra",
-      body: "Fale com a nossa equipe e coloque a primeira campanha da sua loja no ar ainda hoje.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e coloque a primeira campanha da sua loja no ar ainda hoje.",
     },
     whatsappMessage: "Olá! Tenho uma loja de materiais de construção e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de materiais de construção",
@@ -448,17 +448,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Lojas de pneus",
     flyer: {
       src: "/estabilishments/loja-de-pneus.webp",
-      alt: "Encarte de loja de pneus “Rodando com Economia” com pneus Bridgestone e Goodyear em 12x, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de loja de pneus “Rodando com Economia” com pneus Bridgestone e Goodyear em 12x, criado no Encarte Oferta",
     },
     glow: "#1E3FA8",
     meta: {
-      title: "Encartes de ofertas para lojas de pneus",
+      title: "Encartes de ofertas pelo WhatsApp para lojas de pneus",
       description:
-        "Transforme pneus, medidas, marcas, preços e parcelamento em campanhas prontas para divulgação e receba clientes que já sabem o que querem comprar.",
+        "Mande medidas, marcas, preços e parcelamento pelo WhatsApp, receba campanhas prontas para divulgação e atenda clientes que já sabem o que querem comprar.",
     },
     eyebrow: "Para lojas de pneus e centros automotivos",
     headline: ["Menos “quanto está o aro 13?”, mais cliente", "pronto", "para comprar"],
-    lead: "“Quanto está o 175/70 aro 13?” “Tem 185/65 aro 15?” “Parcela em quantas vezes?” Sua equipe responde as mesmas perguntas todos os dias, enquanto o cliente compara preços em outras lojas. Com o Encarte Oferta, pneus, medidas, preços e condições de pagamento viram campanhas prontas para divulgar.",
+    lead: "“Quanto está o 175/70 aro 13?” “Tem 185/65 aro 15?” “Parcela em quantas vezes?” Sua equipe responde as mesmas perguntas todos os dias, enquanto o cliente compara preços em outras lojas. Com o Encarte Oferta, você manda medidas, preços e condições uma vez só, pelo WhatsApp, e recebe a campanha pronta para divulgar.",
     pains: [
       {
         title: "As mesmas perguntas, o dia inteiro",
@@ -510,7 +510,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     },
     closing: {
       title: "Menos tempo repetindo informação, mais conversa com quem quer comprar",
-      body: "Fale com a nossa equipe e publique o primeiro encarte da sua loja de pneus ainda esta semana.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o primeiro encarte da sua loja de pneus ainda esta semana.",
     },
     whatsappMessage: "Olá! Tenho uma loja de pneus e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de pneus",
@@ -520,17 +520,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Lojas de EPIs",
     flyer: {
       src: "/estabilishments/loja-de-epis.webp",
-      alt: "Encarte de loja de EPIs “EPI com Preço Baixo” com luvas, óculos, botinas, abafadores e capacetes, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de loja de EPIs “EPI com Preço Baixo” com luvas, óculos, botinas, abafadores e capacetes, criado no Encarte Oferta",
     },
     glow: "#4C9A2A",
     meta: {
-      title: "Encartes de ofertas para lojas de EPIs",
+      title: "Encartes de ofertas pelo WhatsApp para lojas de EPIs",
       description:
-        "Transforme luvas, capacetes, botas, óculos e protetores em encartes profissionais e coloque seus equipamentos na frente de empresas e profissionais antes do pedido de cotação.",
+        "Mande luvas, capacetes, botas e preços pelo WhatsApp, receba encartes profissionais e coloque seus equipamentos na frente de empresas antes do pedido de cotação.",
     },
     eyebrow: "Para lojas de EPIs e equipamentos de segurança",
     headline: ["Seus EPIs", "na mão", "do comprador antes da cotação"],
-    lead: "Sua loja tem luvas, capacetes, botas, óculos, protetores e dezenas de outros equipamentos. Mas se o cliente só descobre os produtos quando pede orçamento, muitas vendas passam direto. Com o Encarte Oferta, você transforma produtos, preços e condições comerciais em encartes profissionais, fáceis de consultar e de compartilhar.",
+    lead: "Sua loja tem luvas, capacetes, botas, óculos, protetores e dezenas de outros equipamentos. Mas se o cliente só descobre os produtos quando pede orçamento, muitas vendas passam direto. Com o Encarte Oferta, você manda produtos, preços e condições pelo WhatsApp e recebe encartes profissionais, fáceis de consultar e de compartilhar.",
     pains: [
       {
         title: "Você só aparece quando pedem orçamento",
@@ -550,12 +550,12 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: SquaresFour,
         title: "Um encarte para cada linha de proteção",
-        body: "Monte encartes de 1 a 12 produtos para mãos, cabeça, pés ou trabalho em altura e envie a cada cliente o que ele mais compra.",
+        body: "Peça encartes de 1 a 12 produtos para mãos, cabeça, pés ou trabalho em altura e envie a cada cliente o que ele mais compra.",
       },
       {
         icon: WhatsappLogo,
         title: "Pronto para o WhatsApp do comprador",
-        body: "Baixe em alta resolução e envie para técnicos de segurança, compradores e empreiteiros.",
+        body: "O encarte já chega no seu WhatsApp: encaminhe para técnicos de segurança, compradores e empreiteiros.",
       },
       {
         icon: CreditCard,
@@ -565,7 +565,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: UsersThree,
         title: "Equipe de vendas na mesma conta",
-        body: "O administrador cria os usuários, e cada vendedor monta os encartes para os seus clientes.",
+        body: "O administrador adiciona as pessoas, e cada vendedor pede os encartes para os seus clientes.",
       },
     ],
     shift: {
@@ -582,7 +582,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     },
     closing: {
       title: "Coloque seus EPIs na frente de quem compra antes do pedido de cotação",
-      body: "Fale com a nossa equipe e monte o primeiro encarte de ofertas da sua loja ainda hoje.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o primeiro encarte de ofertas da sua loja ainda hoje.",
     },
     whatsappMessage: "Olá! Tenho uma loja de EPIs e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de EPIs",
@@ -592,17 +592,17 @@ export const SEGMENT_PAGES: SegmentPage[] = [
     label: "Lojas de suplementos",
     flyer: {
       src: "/estabilishments/loja-de-suplementos.webp",
-      alt: "Encarte de loja de suplementos “Proteína em Promoção” com whey, creatina, pré-treino e glutamina, criado no Encarte Oferta",
+      alt: "Encarte de ofertas de loja de suplementos “Proteína em Promoção” com whey, creatina, pré-treino e glutamina, criado no Encarte Oferta",
     },
     glow: "#F28C00",
     meta: {
-      title: "Encartes de ofertas para lojas de suplementos",
+      title: "Encartes de ofertas pelo WhatsApp para lojas de suplementos",
       description:
-        "Divulgue whey, creatina, pré-treinos e vitaminas em encartes profissionais e vídeos para Reels, e leve suas promoções até quem já está buscando resultados.",
+        "Mande as ofertas de whey, creatina, pré-treinos e vitaminas pelo WhatsApp e receba encartes e vídeos para Reels que levam suas promoções a quem já busca resultados.",
     },
     eyebrow: "Para lojas de suplementos e nutrição esportiva",
     headline: ["Whey, creatina e pré-treino em oferta,", "no feed", "de quem treina"],
-    lead: "Você tem whey, creatina, pré-treino e vários outros produtos com bons preços. Mas se essas ofertas ficam só na prateleira ou em posts improvisados, muitos clientes nem sabem que elas existem. Com o Encarte Oferta, sua loja transforma produtos, preços e promoções em encartes e vídeos profissionais.",
+    lead: "Você tem whey, creatina, pré-treino e vários outros produtos com bons preços. Mas se essas ofertas ficam só na prateleira ou em posts improvisados, muitos clientes nem sabem que elas existem. Com o Encarte Oferta, você manda as promoções pelo WhatsApp e recebe encartes e vídeos profissionais, prontos para divulgar.",
     pains: [
       {
         title: "Oferta boa que ninguém vê",
@@ -622,7 +622,7 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       {
         icon: FilmSlate,
         title: "Vídeo narrado para Reels",
-        body: "Transforme o encarte em vídeo com preços animados, narração em português e trilha sonora, no formato que o seu público assiste.",
+        body: "O encarte vira vídeo com preços animados, narração em português e trilha sonora, no formato que o seu público assiste.",
       },
       {
         icon: Tag,
@@ -648,13 +648,13 @@ export const SEGMENT_PAGES: SegmentPage[] = [
       ],
       after: [
         "Ofertas chegando a quem já procura suplemento",
-        "Encartes e vídeos com visual profissional",
+        "Encartes e vídeos com visual profissional, pedidos por mensagem",
         "Campanhas agendadas para a semana inteira",
       ],
     },
     closing: {
       title: "Faça suas promoções chegarem a quem quer melhorar o treino e os resultados",
-      body: "Fale com a nossa equipe e publique o primeiro encarte da sua loja de suplementos hoje.",
+      body: "Mande uma mensagem, receba sua demonstração grátis e publique o primeiro encarte da sua loja de suplementos hoje.",
     },
     whatsappMessage: "Olá! Tenho uma loja de suplementos e quero um encarte de demonstração grátis.",
     myStore: "a minha loja de suplementos",

@@ -29,12 +29,12 @@ export default function BlogCta({ compact = false, className }: { compact?: bool
             Coloque estas dicas em prática na sua loja
           </h2>
           <p className={clsx("mt-3 leading-relaxed text-white/85 text-pretty", compact ? "text-[13.5px]" : "text-[15.5px]")}>
-            Crie encartes de ofertas em minutos, gere vídeos narrados e agende a publicação no Instagram e no Facebook.
+            Envie suas ofertas pelo WhatsApp e receba encartes promocionais e vídeos de ofertas prontos para divulgação.
           </p>
         </div>
         <div className={clsx("flex flex-col gap-2.5", compact ? "mt-5" : "shrink-0 sm:flex-row md:flex-col")}>
           <CtaButton href={CTA_LINK} external arrow variant="brand" className={clsx(compact && "w-full px-5 py-3.5 text-[14px]")}>
-            Gerar encarte grátis
+            Pedir meu encarte grátis
           </CtaButton>
           <Link
             href="/#planos"

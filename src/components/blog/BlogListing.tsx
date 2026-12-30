@@ -29,7 +29,7 @@ export default function BlogListing({ posts }: { posts: BlogPostSummary[] }) {
             Dicas para vender mais com as suas ofertas
           </h1>
           <p className="mt-4 max-w-[620px] text-[16px] font-medium leading-relaxed text-on-brand-soft text-pretty sm:text-[17px]">
-            Conteúdos práticos sobre encartes, promoções e redes sociais para supermercados, açougues, pet shops e outros
+            Conteúdos práticos sobre encartes de ofertas, promoções e redes sociais para supermercados, açougues, pet shops e outros
             comércios que querem atrair mais clientes.
           </p>
 
@@ -54,7 +54,7 @@ export default function BlogListing({ posts }: { posts: BlogPostSummary[] }) {
                   type="search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Pesquise por encartes, promoções, Instagram…"
+                  placeholder="Pesquise por ofertas, promoções, Instagram…"
                   className="h-12 w-full rounded-[12px] bg-surface-2 pl-11 pr-10 text-[15px] font-medium text-ink outline-none placeholder:text-ink-soft focus:ring-2 focus:ring-brand [&::-webkit-search-cancel-button]:hidden"
                 />
                 {search && (
@@ -119,7 +119,7 @@ export default function BlogListing({ posts }: { posts: BlogPostSummary[] }) {
             <p className="mx-auto mt-2 max-w-[460px] text-[14.5px] leading-relaxed text-ink-2">
               {posts.length
                 ? "Tente uma busca mais ampla ou limpe o filtro para ver todas as publicações."
-                : "Estamos preparando dicas sobre encartes, promoções e redes sociais. Volte em alguns dias."}
+                : "Estamos preparando dicas sobre encartes de ofertas, promoções e redes sociais. Volte em alguns dias."}
             </p>
             {posts.length > 0 && (
               <button

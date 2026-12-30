@@ -24,7 +24,7 @@ export default function Segments() {
           Temas e produtos pensados para o seu segmento
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-          No cadastro você informa o segmento da loja, e as categorias de produtos e os temas se ajustam ao que você vende.
+          Você informa o segmento da loja no começo da conversa, e as categorias de produtos e os temas se ajustam ao que você vende.
           Ramos maiores já incluem outros: um supermercado também tem categorias de açougue, hortifrúti e pet. Escolha o
           seu para ver como o Encarte Oferta funciona na sua loja.
         </p>

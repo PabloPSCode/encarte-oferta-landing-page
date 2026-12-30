@@ -23,8 +23,8 @@ export default async function Plans() {
           Escolha o plano no ritmo das suas ofertas
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-          O que muda entre os planos é a cota mensal de encartes, temas e vídeos com IA e o número de contas conectadas.
-          Precisa de mais? Monte um plano personalizado.
+          Contrate pelo WhatsApp e tenha o atendimento na conversa e o painel de apoio em qualquer plano. O que muda é a
+          cota mensal de encartes, temas e vídeos com IA e o número de contas conectadas.
         </p>
       </div>
 

@@ -12,12 +12,12 @@ const FEATURES = [
   {
     icon: MagicWand,
     title: "Temas prontos e gerados com IA",
-    body: "Mais de 300 temas organizados por ramo e data comemorativa. Utilize-os diretamente ou gere seu próprio tema com IA.",
+    body: "Mais de 300 temas organizados por ramo e data comemorativa. Use um tema pronto ou peça um novo, gerado com IA.",
   },
   {
     icon: Package,
     title: "Catálogo com +40 mil produtos",
-    body: "Produtos com foto, EAN e unidade de venda prontos para usar. Cadastre também itens próprios, como cortes da casa, a granel e caseiros.",
+    body: "Você escreve o nome, e o produto entra no encarte com foto, EAN e unidade de venda. Itens próprios, como cortes da casa, a granel e caseiros, também entram.",
   },
   {
     icon: Eraser,
@@ -27,7 +27,7 @@ const FEATURES = [
   {
     icon: FilmSlate,
     title: "Vídeo narrado para Reels e Stories",
-    body: "Transforme o encarte em vídeo com produtos e preços animados, narração em português e trilha sonora em sete estilos.",
+    body: "O encarte vira vídeo com produtos e preços animados, narração em português e trilha sonora em sete estilos.",
   },
   {
     icon: CalendarCheck,
@@ -47,10 +47,10 @@ export default function Features() {
       <div className="max-w-[680px]">
         <Eyebrow>Recursos</Eyebrow>
         <h2 className="mt-3 text-[32px] font-black leading-[1.1] tracking-[-0.03em] text-ink text-balance sm:text-[40px]">
-          Tudo que o seu encarte precisa, num só lugar
+          Tudo que a sua oferta precisa, por trás de uma mensagem
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-          Do catálogo de produtos à publicação nas redes, a plataforma cuida das etapas que costumam atrasar a sua oferta.
+          Do catálogo de produtos à publicação nas redes, o Encarte Oferta cuida das etapas que costumam atrasar a sua oferta. Você só conversa.
         </p>
       </div>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

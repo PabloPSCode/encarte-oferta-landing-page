@@ -1,11 +1,13 @@
-import { SALES, SITE, SUPPORT, salesLink, whatsappLink } from "@/content/site";
+import { COMPANY, SALES, SITE, SUPPORT, salesLink, whatsappLink } from "@/content/site";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
 import Link from "next/link";
 import Logo from "./Logo";
 
 const PRODUCT_LINKS = [
-  { href: "/#recursos", label: "Recursos" },
   { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#recursos", label: "Recursos" },
+  { href: "/#painel", label: "Painel de apoio" },
   { href: "/#segmentos", label: "Segmentos" },
   { href: "/#planos", label: "Planos" },
   { href: "/#duvidas", label: "Dúvidas frequentes" },
@@ -28,13 +30,20 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1200px] gap-12 px-4 py-14 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <Logo height={32} />
-          <p className="mt-5 max-w-[300px] text-[13.5px] leading-relaxed text-white/80">
-            Encartes de ofertas prontos em minutos, com vídeo narrado e publicação agendada no Instagram e no Facebook.
-          </p>
+          <p className="mt-5 max-w-[300px] text-[15px] font-extrabold leading-snug text-white">{SITE.slogan}.</p>
+          <p className="mt-2 max-w-[300px] text-[13.5px] leading-relaxed text-white/80">{SITE.valueProposition}</p>
+          {/* As margens negativas compensam a borda transparente do arquivo e alinham o selo à coluna. */}
+          <Image
+            src="/brand/founders_club_seil.png"
+            alt="Selo Founders Club: Startup Verificada"
+            width={184}
+            height={104}
+            className="-mb-2 -ml-[9px] mt-4"
+          />
         </div>
 
         <FooterColumn title="Produto" links={PRODUCT_LINKS} />
-        <FooterColumn title="Legal" links={[...LEGAL_LINKS, { href: SITE.appUrl, label: "Acessar a plataforma" }]} />
+        <FooterColumn title="Legal" links={[...LEGAL_LINKS, { href: SITE.appUrl, label: "Acessar o painel" }]} />
 
         <div>
           <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand">
@@ -73,6 +82,9 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-6 text-[12px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <p>
             © {year} {SITE.name}. Todos os direitos reservados.
+          </p>
+          <p>
+            Operado por {COMPANY.legalName}, CNPJ <span className="whitespace-nowrap">{COMPANY.cnpj}</span>
           </p>
         </div>
       </div>

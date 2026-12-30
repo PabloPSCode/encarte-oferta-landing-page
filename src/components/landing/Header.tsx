@@ -8,9 +8,9 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 const LINKS = [
-  { href: "/#servico", label: "Serviço" },
-  { href: "/#recursos", label: "Recursos" },
   { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#recursos", label: "Recursos" },
+  { href: "/#painel", label: "Painel" },
   { href: "/#segmentos", label: "Segmentos" },
   { href: "/#planos", label: "Planos" },
   { href: "/#duvidas", label: "Dúvidas" },

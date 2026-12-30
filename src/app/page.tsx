@@ -5,7 +5,6 @@ import Ticker from "@/components/landing/sections/Ticker";
 import Features from "@/components/landing/sections/Features";
 import Service from "@/components/landing/sections/Service";
 import HowItWorks from "@/components/landing/sections/HowItWorks";
-import VideoShowcase from "@/components/landing/sections/VideoShowcase";
 import Segments from "@/components/landing/sections/Segments";
 import Details from "@/components/landing/sections/Details";
 import Plans from "@/components/landing/sections/Plans";
@@ -23,7 +22,7 @@ export default function Home() {
         <Service />
         <Features />
         <HowItWorks />
-        <VideoShowcase />
+        {/* <VideoShowcase /> */}
         <Segments />
         <Details />
         <Plans />

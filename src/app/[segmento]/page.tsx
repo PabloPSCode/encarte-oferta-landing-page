@@ -1,5 +1,6 @@
 import SegmentLanding from "@/components/segments/SegmentLanding";
 import { FLYER_SIZE, SEGMENT_PAGES, getSegmentPage } from "@/content/segments";
+import { SITE } from "@/content/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: SegmentRouteProps): Promise<M
     openGraph: {
       type: "website",
       locale: "pt_BR",
-      siteName: "Encarte Oferta",
+      siteName: SITE.name,
       url: `/${slug}`,
       title: meta.title,
       description: meta.description,

@@ -2,7 +2,7 @@ import CtaButton from "../CtaButton";
 import Eyebrow from "../Eyebrow";
 import { CTA_LINK } from "@/content/site";
 
-/** Etapas do editor (encarte-oferta-web/src/data/flyer-editor.ts). */
+/** O painel, apoio do serviço pelo WhatsApp. Etapas do editor (encarte-oferta-web/src/data/flyer-editor.ts). */
 const STEPS = [
   { title: "Temas", body: "Escolha um tema para o seu encarte." },
   { title: "Produtos", body: "Busque no catálogo ou nos seus produtos e defina os preços ofertados." },
@@ -12,15 +12,15 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-7">
+    <section id="painel" className="mx-auto max-w-[1200px] px-4 pt-28 sm:px-7">
       <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.2fr]">
         <div className="min-w-0">
-          <Eyebrow>Prefere fazer você mesmo?</Eyebrow>
+          <Eyebrow>Painel de apoio</Eyebrow>
           <h2 className="mt-3 text-[32px] font-black leading-[1.1] tracking-[-0.03em] text-ink text-balance sm:text-[40px]">
-            No editor, quatro etapas do tema à publicação
+            No dia a dia, o WhatsApp. Quando precisar, o painel
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-2 text-pretty">
-            Para quem gosta de montar o próprio encarte: o editor guia você por um fluxo curto e previsível, e a prévia acompanha cada alteração em tempo real.
+            Quem contrata pelo WhatsApp também recebe acesso ao painel on-line, com o mesmo cadastro e a mesma cota. Quer montar um encarte do seu jeito? São quatro etapas, do tema à publicação, com a prévia em tempo real.
           </p>
 
           <ol className="relative mt-8 space-y-6 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-0.5 before:bg-[repeating-linear-gradient(to_bottom,#FFC814_0_6px,transparent_6px_12px)]">
@@ -38,7 +38,7 @@ export default function HowItWorks() {
           </ol>
 
           <CtaButton href={CTA_LINK} external arrow variant="brand" className="mt-9">
-            Gerar meu encarte de demonstração
+            Começar pelo WhatsApp
           </CtaButton>
         </div>
 
@@ -57,13 +57,13 @@ export default function HowItWorks() {
             poster="/media/editor-demo-poster.webp"
             width={1100}
             height={602}
-            aria-label="Demonstração do editor: escolha do tema, seleção de produtos, personalização e publicação do encarte"
+            aria-label="Demonstração do painel: escolha do tema, seleção de produtos, personalização e publicação do encarte"
             className="block h-auto w-full"
           >
             <source src="/media/editor-demo.webm" type="video/webm" />
             <source src="/media/editor-demo.mp4" type="video/mp4" />
           </video>
-          <figcaption className="sr-only">Editor de encartes do Encarte Oferta em funcionamento</figcaption>
+          <figcaption className="sr-only">Painel de apoio do Encarte Oferta em funcionamento</figcaption>
         </figure>
       </div>
     </section>

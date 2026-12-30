@@ -4,13 +4,14 @@ import type { PlanName, PlanResponseDTO } from "@/dtos/plans";
 import { REFUND_POLICY, formatBRL, salesLink } from "@/content/site";
 import {
   annualDiscountPercentage,
+  chargeInCents,
   monthlyEquivalentInCents,
   planAllowances,
   planInclusions,
   planTitle,
   videoRefundChargeOf,
 } from "@/utils/plans";
-import { Check, Minus } from "@phosphor-icons/react";
+import { Check, Minus, WhatsappLogo } from "@phosphor-icons/react";
 import clsx from "clsx";
 import Link from "next/link";
 import { useState } from "react";
@@ -21,7 +22,8 @@ type Cycle = "month" | "year";
 const POPULAR_PLAN: PlanName = "avançado";
 
 export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
-  const [cycle, setCycle] = useState<Cycle>("month");
+  /** Abre no anual, que tem o menor valor por mês. */
+  const [cycle, setCycle] = useState<Cycle>("year");
   const bestDiscount = Math.max(
     0,
     ...plans.map((p) => annualDiscountPercentage(p) ?? 0),
@@ -104,7 +106,22 @@ export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
                 {title}
               </h3>
 
-              <div className="mt-4 flex items-baseline gap-1.5">
+              {/* Em destaque, sempre o valor por mês. No anual, a cobrança do ano
+                  inteiro vem logo abaixo, em letra menor. */}
+              <p className="mt-4 min-h-[20px] text-[13px] font-semibold text-ink-2">
+                {isYear && discount ? (
+                  <>
+                    <span className="sr-only">De </span>
+                    <s>{formatBRL(plan.monthValueInCents)}</s>
+                    <strong className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[11px] font-extrabold text-white">
+                      -{discount}%
+                    </strong>
+                  </>
+                ) : (
+                  <>Cobrança mensal</>
+                )}
+              </p>
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
                 <span className="text-[34px] font-black tracking-[-0.03em] text-ink">
                   {formatBRL(
                     isYear
@@ -116,18 +133,11 @@ export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
                   /mês
                 </span>
               </div>
-              {/* O preço em destaque é sempre por mês; o total do ano aparece só
-                  em letra pequena, logo abaixo. */}
               <p className="mt-1 min-h-[20px] text-[12.5px] text-ink-soft">
-                {isYear && discount ? (
-                  <div className="flex flex-col gap-1">
-                    <span className="line-through">
-                      {formatBRL(plan.monthValueInCents)}
-                    </span>{" "}
-                    <strong className="ml-1.5 font-extrabold text-accent">
-                      -{discount}%
-                    </strong>
-                  </div>
+                {isYear ? (
+                  <>
+                    {formatBRL(chargeInCents(plan, "yearly"))} por ano, à vista
+                  </>
                 ) : discount ? (
                   <>
                     ou {formatBRL(monthlyEquivalentInCents(plan))}/mês no plano
@@ -137,7 +147,7 @@ export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
                     </strong>
                   </>
                 ) : (
-                  <>Cobrança mensal</>
+                  <>Sem desconto no plano anual</>
                 )}
               </p>
 
@@ -189,21 +199,34 @@ export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
                 ))}
               </ul>
 
-              {/* /cadastro já vem com o plano e o ciclo escolhidos aqui. */}
+              {/* O caminho principal é a conversa: atendimento pelo WhatsApp e painel, com contrato assinado por lá. */}
+              <a
+                href={salesLink(
+                  `Olá! Quero contratar o plano ${title} (${isYear ? "anual" : "mensal"}) do Encarte Oferta.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-meta-lead
+                className={clsx(
+                  "mt-7 inline-flex items-center justify-center gap-2 rounded-[12px] px-5 py-3.5 text-center text-[14px] font-extrabold transition-all",
+                  isPopular
+                    ? "bg-gradient-to-br from-brand to-brand-strong text-on-brand shadow-brand hover:brightness-105"
+                    : "bg-accent text-white hover:bg-black",
+                )}
+              >
+                <WhatsappLogo size={18} weight="fill" aria-hidden />
+                Contratar o {title}
+              </a>
+              {/* Pelo site, a loja assina só o painel. /cadastro já vem com o plano e o ciclo escolhidos aqui. */}
               <Link
                 href={{
                   pathname: "/cadastro",
                   query: { plano: plan.name, ciclo: isYear ? "anual" : "mensal" },
                 }}
                 data-meta-lead
-                className={clsx(
-                  "mt-7 rounded-[12px] px-5 py-3.5 text-center text-[14px] font-extrabold transition-all",
-                  isPopular
-                    ? "bg-gradient-to-br from-brand to-brand-strong text-on-brand shadow-brand hover:brightness-105"
-                    : "bg-accent text-white hover:bg-black",
-                )}
+                className="mt-3 text-center text-[12.5px] font-bold text-ink-2 underline-offset-2 hover:text-accent hover:underline"
               >
-                Assinar {title}
+                ou assine só o painel pelo site
               </Link>
             </article>
           );
@@ -234,7 +257,7 @@ export default function PlansGrid({ plans }: { plans: PlanResponseDTO[] }) {
             Precisa de mais encartes, vídeos, temas com IA ou contas conectadas?
             Montamos um plano sob medida para redes de lojas e operações com
             alto volume de ofertas. Cotas e valor{" "}
-            <strong className="text-ink">à combinar</strong>.
+            <strong className="text-ink">a combinar</strong>.
           </p>
         </div>
         <a

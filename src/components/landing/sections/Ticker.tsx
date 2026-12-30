@@ -1,4 +1,5 @@
 const ITEMS = [
+  "Pedido pelo WhatsApp",
   "Instagram Feed",
   "Instagram Stories",
   "Reels",

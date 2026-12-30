@@ -1,6 +1,7 @@
 import Image from "next/image";
 import CtaButton from "../CtaButton";
 import { CTA_LINK } from "@/content/site";
+import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import homeHero from "@/assets/flyers/home_hero.webp";
 
 export default function FinalCta() {
@@ -13,11 +14,11 @@ export default function FinalCta() {
         />
         <div className="relative mx-auto">
           <h2 className="text-[32px] font-black leading-[1.08] tracking-[-0.035em] text-on-brand text-balance sm:text-[46px]">
-            Não fique de fora da transformação digital! Publique sua próxima oferta hoje mesmo
+            Sua próxima oferta está a uma mensagem de distância
           </h2>
           <p className="mx-auto mt-4 max-w-[560px] text-[16px] font-medium leading-relaxed text-on-brand-soft text-pretty">
-            Fale com a nossa equipe, escolha o plano, conecte suas redes e coloque o encarte no ar antes do próximo fim de
-            semana.
+            Chame no WhatsApp, receba seu encarte de demonstração grátis e coloque as ofertas da loja no ar antes do próximo
+            fim de semana.
           </p>
         </div>
 
@@ -30,8 +31,9 @@ export default function FinalCta() {
           />
         </div>
 
-        <CtaButton href={CTA_LINK} external arrow className="relative mt-10 px-9 py-5 text-[16px] text-white">
-          Gere um encarte de demonstração grátis
+        <CtaButton href={CTA_LINK} external className="relative mt-10 px-9 py-5 text-[16px]">
+          <WhatsappLogo size={22} weight="fill" aria-hidden className="shrink-0" />
+          Peça seu encarte de demonstração grátis
         </CtaButton>
         <p className="relative mt-4 text-[12.5px] font-semibold">
           Atendimento pelo WhatsApp, de segunda a sexta, das 9h às 18h.

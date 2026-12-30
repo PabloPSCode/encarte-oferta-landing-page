@@ -9,6 +9,9 @@
 
 export const SITE = {
   name: "Encarte Oferta",
+  slogan: "Você envia as ofertas. Nós cuidamos do resto",
+  valueProposition:
+    "Criação de encartes, vídeos e publicações promocionais com inteligência artificial, diretamente pelo WhatsApp.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://encarteoferta.com.br",
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://app.encarteoferta.com.br",
   /** Pixel "Encarte Oferta - Landing Page". O ID não é segredo: fica visível nas requisições do site. */
@@ -78,11 +81,11 @@ export function salesLink(message: string) {
 
 /**
  * O CTA principal: o atendimento começa no WhatsApp, com um encarte de
- * demonstração grátis, e o cadastro segue lá mesmo. /cadastro continua para
- * quem prefere fazer sozinho.
+ * demonstração grátis, e a contratação segue lá mesmo. /cadastro continua para
+ * quem prefere assinar só o painel.
  */
 export const CTA_LINK = salesLink(
-  "Olá! Quero gerar um encarte de demonstração grátis para a minha loja."
+  "Olá! Quero receber um encarte de demonstração grátis para a minha loja."
 );
 
 /**
@@ -130,23 +133,31 @@ export const SEGMENTS = [
 export const FAQ = [
   {
     q: "O que é o Encarte Oferta?",
-    a: "É um serviço de encartes de ofertas pelo WhatsApp: você manda as ofertas da semana, nós fazemos o encarte (imagem para feed e stories, e vídeo narrado) e, depois da sua aprovação, publicamos no Instagram e no Facebook da loja. Quem prefere fazer sozinho tem também o editor on-line. Tudo fica ligado à sua empresa e ao plano contratado.",
+    a: "É o seu assistente de marketing promocional pelo WhatsApp. Você manda as ofertas da semana na conversa, nós fazemos o encarte (imagem para feed e stories, e vídeo narrado) e, depois da sua aprovação, publicamos no Instagram e no Facebook da loja. Um painel on-line acompanha o serviço, para quando você quiser mexer em algo por conta própria.",
   },
   {
     q: "Como funciona o serviço pelo WhatsApp?",
     a: "Começa com um encarte de demonstração grátis. Se gostar, você assina o contrato on-line e paga a assinatura no cartão, tudo por links que chegam na conversa. Depois, toda semana, no dia que você escolher, pedimos as ofertas: você manda os produtos e os preços, confere a lista, aprova o encarte e confirma a publicação.",
   },
   {
+    q: "Como mando as minhas ofertas?",
+    a: "Escreva um produto e o preço por linha, por exemplo “Arroz 5 kg 24,90”, ou envie uma foto ou um PDF da lista, com até 10 MB. Mostramos o que foi encontrado no catálogo para você confirmar ou corrigir. Por enquanto, áudios ainda não são lidos.",
+  },
+  {
+    q: "Preciso usar o painel?",
+    a: "Não. Pedir o encarte, editar, gerar o vídeo, publicar e agendar são coisas que você faz na conversa. O painel é um apoio: serve para montar um encarte do seu jeito, com a prévia na tela, e para tarefas como mudar a data de um agendamento ou trocar de plano. Quem contrata pelo WhatsApp tem os dois, com o mesmo cadastro e a mesma cota. Quem prefere fazer tudo sozinho pode assinar pelo site e usar só o painel.",
+  },
+  {
     q: "Vocês publicam nas minhas redes sem eu ver?",
-    a: "Não. Cada encarte só é publicado depois que você aprova a arte e confirma a publicação na conversa. Se preferir, recebe o encarte pronto e não publica.",
+    a: "Não. Cada encarte só é publicado depois que você aprova e confirma a publicação na conversa. Se preferir, recebe o encarte pronto e não publica.",
   },
   {
     q: "Como conecto e desconecto o Instagram e o Facebook?",
-    a: "Para conectar, você faz o login oficial da Meta num link que mandamos na conversa e escolhe o Instagram e a Página do Facebook da loja (ou só o Instagram, se a loja não tiver Página). Usamos esse acesso apenas para publicar o que você aprovou. Para desconectar, use Configurações → Conexões no app ou remova o acesso nas configurações do próprio Instagram ou Facebook.",
+    a: "Para conectar, você faz o login oficial da Meta num link que mandamos na conversa e escolhe o Instagram e a Página do Facebook da loja (ou só o Instagram, se a loja não tiver Página). Usamos esse acesso apenas para publicar o que você aprovou. Para desconectar, use Configurações → Conexões no painel ou remova o acesso nas configurações do próprio Instagram ou Facebook.",
   },
   {
     q: "O que preciso para começar?",
-    a: "Os dados da empresa (razão social, nome fantasia, CNPJ ativo na Receita Federal, endereço e ramo de atividade) e a configuração do encarte: logo, slogan, cores, telefone, WhatsApp, redes sociais, endereço, site e formas de pagamento aceitas. Esses dados aparecem automaticamente no rodapé dos encartes e dos vídeos.",
+    a: "Os dados da empresa (razão social, nome fantasia, CNPJ ativo na Receita Federal, endereço e ramo de atividade) e a configuração do encarte: logo, slogan, cores, telefone, WhatsApp, redes sociais, endereço, site e formas de pagamento aceitas. Esses dados aparecem automaticamente no rodapé dos encartes.",
   },
   {
     q: "Preciso cadastrar todos os meus produtos?",
@@ -166,7 +177,7 @@ export const FAQ = [
   },
   {
     q: "Posso ter mais de uma pessoa usando a conta?",
-    a: "Sim. Cada empresa tem um administrador, que cria os usuários da equipe. Os usuários criam encartes, vídeos, produtos, temas, conexões e agendamentos.",
+    a: "Sim. Cada empresa tem um administrador, que adiciona as pessoas da equipe. Elas também podem mandar as ofertas e criar encartes, vídeos, produtos, temas e agendamentos.",
   },
   {
     q: "Posso cancelar? Tem reembolso?",

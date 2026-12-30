@@ -21,7 +21,7 @@ export default function BlogCover({ src, alt, sizes, priority, className }: Blog
   return (
     <div aria-hidden className={clsx("absolute inset-0 bg-gradient-to-br from-brand to-brand-strong", className)}>
       <div className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(#1A1400_1.2px,transparent_1.3px)] [background-size:18px_18px]" />
-      {/* eslint-disable-next-line @next/next/no-img-element -- SVG decorativo e estático */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- imagem decorativa e estática */}
       <img
         src="/brand/logo-icon.svg"
         alt=""
