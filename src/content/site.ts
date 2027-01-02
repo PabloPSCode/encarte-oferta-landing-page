@@ -67,7 +67,7 @@ export const REFUND_POLICY = {
   updatedAt: "15 de dezembro de 2026",
 };
 
-const linkTo = (number: string, message: string) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+export const linkTo = (number: string, message: string) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
 /** Abre o WhatsApp do atendimento: clientes, e quem já está contratando. */
 export function whatsappLink(message: string) {

@@ -3,19 +3,47 @@
 import CtaButton from "@/components/landing/CtaButton";
 import { TextField } from "@/components/registration/Field";
 import { FormAlert, SubmitButton } from "@/components/registration/FormParts";
-import { QUIZ_QUESTIONS, quizWhatsappLink, type QuizChoiceQuestion } from "@/content/quiz";
+import { QUIZ_QUESTIONS, quizWhatsappLink, type QuizChoiceQuestion, type QuizTextId } from "@/content/quiz";
 import type { QuizSubmissionDTO } from "@/dtos/quiz";
 import { campaign, withCampaignCode } from "@/services/campaign";
 import { metaPixel } from "@/services/metaPixel";
 import { submitQuiz } from "@/services/quiz";
-import { isValidEmail, normalizeEmail } from "@/utils/quiz";
+import { isValidEmail, isValidName, NAME_MAX_LENGTH, normalizeEmail } from "@/utils/quiz";
 import { ArrowLeft, WarningCircle, WhatsappLogo } from "@phosphor-icons/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type InputHTMLAttributes } from "react";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import QuizDone from "./QuizDone";
 
 type QuizFormValues = Omit<QuizSubmissionDTO, "campaign">;
+
+/** O campo de cada pergunta de texto, com as mensagens de erro. */
+const TEXT_FIELDS: Record<
+  QuizTextId,
+  {
+    input: InputHTMLAttributes<HTMLInputElement> & { id: string; label: string };
+    required: string;
+    validate: (value: string) => true | string;
+  }
+> = {
+  name: {
+    input: { id: "quizName", label: "Nome", type: "text", placeholder: "Seu nome", autoComplete: "name", maxLength: NAME_MAX_LENGTH },
+    required: "Informe o seu nome.",
+    validate: (value) => isValidName(value) || "Informe o seu nome.",
+  },
+  email: {
+    input: {
+      id: "quizEmail",
+      label: "E-mail",
+      type: "email",
+      placeholder: "voce@suaempresa.com.br",
+      autoComplete: "email",
+      inputMode: "email",
+    },
+    required: "Informe o seu e-mail.",
+    validate: (value) => isValidEmail(value) || "Informe um e-mail válido, como voce@suaempresa.com.br.",
+  },
+};
 
 /** O quiz, uma pergunta por vez. No fim, salva as respostas no CRM e leva ao WhatsApp. */
 export default function QuizForm() {
@@ -32,7 +60,7 @@ export default function QuizForm() {
     getValues,
     formState: { errors, isSubmitting },
   } = useForm<QuizFormValues>({
-    defaultValues: { segment: "", relationship: "", revenue: "", email: "" },
+    defaultValues: { name: "", segment: "", relationship: "", revenue: "", email: "" },
   });
 
   const question = QUIZ_QUESTIONS[step];
@@ -49,7 +77,7 @@ export default function QuizForm() {
 
   const onContinue = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (question.inputType === "radio" && (await trigger(question.id))) setStep(step + 1);
+    if (await trigger(question.id)) setStep(step + 1);
   };
 
   const onSubmit = async (values: QuizFormValues) => {
@@ -81,19 +109,14 @@ export default function QuizForm() {
               field={register(question.id, { required: "Escolha uma das opções para continuar." })}
             />
           ) : (
-            <fieldset>
+            <fieldset key={question.id}>
               <QuestionTitle>{question.question}</QuestionTitle>
               <TextField
-                id="quizEmail"
-                type="email"
-                label="E-mail"
-                placeholder="voce@suaempresa.com.br"
-                autoComplete="email"
-                inputMode="email"
-                error={errors.email?.message}
-                {...register("email", {
-                  required: "Informe o seu e-mail.",
-                  validate: (v) => isValidEmail(v) || "Informe um e-mail válido, como voce@suaempresa.com.br.",
+                {...TEXT_FIELDS[question.id].input}
+                error={errors[question.id]?.message}
+                {...register(question.id, {
+                  required: TEXT_FIELDS[question.id].required,
+                  validate: TEXT_FIELDS[question.id].validate,
                 })}
               />
             </fieldset>

@@ -1,4 +1,4 @@
-import { salesLink, SITE } from "@/content/site";
+import { linkTo, SITE } from "@/content/site";
 import { ESTABILISHMENTS } from "@/dtos/registration";
 
 /**
@@ -22,23 +22,31 @@ export interface QuizChoiceQuestion {
   order: number;
 }
 
-/** A última pergunta: o e-mail. O telefone chega quando a pessoa escreve no WhatsApp. */
-export interface QuizEmailQuestion {
-  id: "email";
+/** O nome e o e-mail. O telefone chega quando a pessoa escreve no WhatsApp. */
+export type QuizTextId = "name" | "email";
+
+export interface QuizTextQuestion {
+  id: QuizTextId;
   question: string;
   inputType: "text";
   order: number;
 }
 
-export type QuizQuestion = QuizChoiceQuestion | QuizEmailQuestion;
+export type QuizQuestion = QuizChoiceQuestion | QuizTextQuestion;
 
 const QUESTIONS: QuizQuestion[] = [
+  {
+    id: "name",
+    question: "Para começar, qual é o seu nome?",
+    inputType: "text",
+    order: 1,
+  },
   {
     id: "segment",
     question: "Qual o segmento do seu estabelecimento?",
     inputType: "radio",
     options: ESTABILISHMENTS,
-    order: 1,
+    order: 2,
   },
   {
     id: "relationship",
@@ -50,7 +58,7 @@ const QUESTIONS: QuizQuestion[] = [
       { value: "funcionario-gerente", label: "Funcionário/gerente" },
       { value: "investidor", label: "Investidor" },
     ],
-    order: 2,
+    order: 3,
   },
   {
     id: "revenue",
@@ -62,13 +70,13 @@ const QUESTIONS: QuizQuestion[] = [
       { value: "10001-20000", label: "R$ 10.001 - R$ 20.000" },
       { value: "acima-20000", label: "Acima de R$ 20.000" },
     ],
-    order: 3,
+    order: 4,
   },
   {
     id: "email",
     question: "Para finalizarmos, digite o melhor email para contato.",
     inputType: "text",
-    order: 4,
+    order: 5,
   },
 ];
 
@@ -80,13 +88,17 @@ export function quizAnswerLabel(id: QuizChoiceId, value: unknown): string | unde
   return question?.options.find((option) => option.value === value)?.label;
 }
 
+/** O WhatsApp do atendimento: quem responde ao quiz já chega para a demonstração, sem passar pelo de vendas. */
+const QUIZ_WHATSAPP = "5531994817962";
+
 /**
- * Abre o WhatsApp de vendas, onde o Agente Comercial atende. O e-mail vai na
- * mensagem porque é por ele que o CRM reconhece o lead do quiz, ainda sem
- * telefone, e guarda nele o número de quem escreveu.
+ * Abre o WhatsApp do atendimento com a mensagem pronta. O e-mail vai nela porque é
+ * por ele que o CRM reconhece o lead do quiz, ainda sem telefone, e guarda nele o
+ * número de quem escreveu.
  */
 export function quizWhatsappLink(segment: string, email: string) {
-  return salesLink(
+  return linkTo(
+    QUIZ_WHATSAPP,
     `Olá! Respondi ao quiz do ${SITE.name} e quero receber um encarte de demonstração grátis para a minha loja. ` +
       `Meu segmento: ${quizAnswerLabel("segment", segment)}. Meu e-mail: ${email}`
   );

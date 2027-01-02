@@ -14,12 +14,13 @@ const SOLUTION_ID = process.env.CRM_SOLUTION_ID?.trim();
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
-/** Limites de createLeadSchema, na pls-crm-api. */
-const NAME_MAX_LENGTH = 120;
+/** O limite das observações em createLeadSchema, na pls-crm-api. */
 const NOTES_MAX_LENGTH = 2000;
 
 interface CrmLead {
   id: string;
+  name: string;
+  email: string | null;
   notes: string | null;
 }
 
@@ -78,29 +79,33 @@ function assertOk({ status, message }: CrmResponse<unknown>, action: string) {
  * escreve no WhatsApp. Quando o e-mail já tem um lead aberto, o CRM responde 409
  * com ele: as respostas entram nele, sem apagar o que a equipe já escreveu.
  */
-export async function saveQuizLead({ email, campaign, notes }: QuizLead): Promise<void> {
+export async function saveQuizLead({ name, email, campaign, notes }: QuizLead): Promise<void> {
   if (!API_URL || !EMAIL || !PASSWORD || !SOLUTION_ID) {
     throw new Error("defina CRM_API_URL, CRM_API_EMAIL, CRM_API_PASSWORD e CRM_SOLUTION_ID");
   }
 
   const created = await authenticatedCall<CrmLead>("POST", "/leads", {
     solutionId: SOLUTION_ID,
-    // O quiz não pergunta o nome, e o CRM o exige.
-    name: email.slice(0, NAME_MAX_LENGTH),
+    name,
     email,
     source: "meta_ads",
     campaign,
     notes,
   });
 
-  if (created.status === 409 && created.data) return addAnswersToLead(created.data, notes);
+  if (created.status === 409 && created.data) return addAnswersToLead(created.data, name, notes);
   assertOk(created, "criar o lead");
 }
 
-async function addAnswersToLead(lead: CrmLead, answers: string): Promise<void> {
-  if (lead.notes?.includes(answers)) return;
-  const notes = [lead.notes, answers].filter(Boolean).join("\n");
-  if (notes.length > NOTES_MAX_LENGTH) return;
+async function addAnswersToLead(lead: CrmLead, name: string, answers: string): Promise<void> {
+  const changes: { name?: string; notes?: string } = {};
 
-  assertOk(await authenticatedCall("PUT", `/leads/${lead.id}`, { notes }), "atualizar o lead");
+  // Antes de o quiz perguntar o nome, o lead era salvo com o e-mail no lugar dele.
+  if (lead.name === lead.email) changes.name = name;
+
+  const notes = [lead.notes, answers].filter(Boolean).join("\n");
+  if (!lead.notes?.includes(answers) && notes.length <= NOTES_MAX_LENGTH) changes.notes = notes;
+
+  if (Object.keys(changes).length === 0) return;
+  assertOk(await authenticatedCall("PUT", `/leads/${lead.id}`, changes), "atualizar o lead");
 }
