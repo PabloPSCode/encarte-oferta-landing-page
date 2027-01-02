@@ -1,7 +1,7 @@
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import clsx from "clsx";
 
-type Variant = "ink" | "brand" | "ghost" | "accent";
+type Variant = "ink" | "brand" | "ghost" | "accent" | "whatsapp";
 
 interface CtaButtonProps {
   href: string;
@@ -17,6 +17,7 @@ const styles: Record<Variant, string> = {
   brand: "bg-gradient-to-br from-brand to-brand-strong text-on-brand shadow-brand hover:brightness-105",
   ghost: "bg-white/75 text-on-brand hover:bg-white",
   accent: "bg-gradient-to-br from-accent to-accent-strong text-white shadow-[0_8px_20px_rgba(210,27,27,0.35)] hover:brightness-110",
+  whatsapp: "bg-[#1FA855] text-white hover:bg-[#178a45]",
 };
 
 export default function CtaButton({

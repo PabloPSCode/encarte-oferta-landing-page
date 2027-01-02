@@ -1,5 +1,6 @@
 import { COMPANY, SALES, SITE, SUPPORT, salesLink, whatsappLink } from "@/content/site";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import Logo from "./Logo";
@@ -21,13 +22,19 @@ const LEGAL_LINKS = [
   { href: "/meus-dados", label: "Meus Dados" },
 ];
 
-export default function Footer() {
+/** `showLinks={false}` tira as colunas Produto e Legal: no quiz, nada leva para fora dele. */
+export default function Footer({ showLinks = true }: { showLinks?: boolean }) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="mt-24 bg-accent text-white/80">
       <div className="h-1.5 bg-gradient-to-r from-accent via-accent-hot to-brand" />
-      <div className="mx-auto grid max-w-[1200px] gap-12 px-4 py-14 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+      <div
+        className={clsx(
+          "mx-auto grid max-w-[1200px] gap-12 px-4 py-14 sm:px-7",
+          showLinks ? "md:grid-cols-[1.4fr_1fr_1fr_1.3fr]" : "md:grid-cols-[1fr_auto]",
+        )}
+      >
         <div>
           <Logo height={32} />
           <p className="mt-5 max-w-[300px] text-[15px] font-extrabold leading-snug text-white">{SITE.slogan}.</p>
@@ -42,8 +49,12 @@ export default function Footer() {
           />
         </div>
 
-        <FooterColumn title="Produto" links={PRODUCT_LINKS} />
-        <FooterColumn title="Legal" links={[...LEGAL_LINKS, { href: SITE.appUrl, label: "Acessar o painel" }]} />
+        {showLinks && (
+          <>
+            <FooterColumn title="Produto" links={PRODUCT_LINKS} />
+            <FooterColumn title="Legal" links={[...LEGAL_LINKS, { href: SITE.appUrl, label: "Acessar o painel" }]} />
+          </>
+        )}
 
         <div>
           <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-brand">

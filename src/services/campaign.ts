@@ -24,7 +24,7 @@ interface StoredCampaign {
 
 let inMemory: StoredCampaign | null = null;
 
-const normalize = (value: string | null) => {
+export const normalizeCampaign = (value: string | null) => {
   const code = value?.trim().toLowerCase() ?? "";
   return CAMPAIGN_PATTERN.test(code) ? code : null;
 };
@@ -32,7 +32,7 @@ const normalize = (value: string | null) => {
 export const campaign = {
   /** Guarda o utm_campaign da URL, quando há um válido. */
   capture(search: string) {
-    const code = normalize(new URLSearchParams(search).get("utm_campaign"));
+    const code = normalizeCampaign(new URLSearchParams(search).get("utm_campaign"));
     if (!code) return;
 
     inMemory = { code, savedAt: Date.now() };
@@ -48,7 +48,7 @@ export const campaign = {
     } catch {}
 
     if (!stored || Date.now() - stored.savedAt > MAX_AGE_MS) return null;
-    return normalize(stored.code);
+    return normalizeCampaign(stored.code);
   },
 };
 
